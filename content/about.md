@@ -1,15 +1,17 @@
 ---
-subtitle: "Co-Founder of <a href='https://pharoslabs.de'>Pharos Labs</a> and <a href='https://adalab.ai'>AdaLab</a>. Teaching real robots to learn, and shipping AI that people actually use."
+subtitle: "Co-Founder of <a href='https://www.pharos-labs.com'>Pharos Labs</a> and <a href='https://adalab.ai'>AdaLab</a>. Working on robot learning and medical AI."
 profile:
   image: /assets/img/prof_pic.jpg
   circular: true
   more_info: "<p>Hamburg, Germany</p>"
 ---
 
-AI researcher and entrepreneur working on adaptive intelligence — lately with a robot arm on my desk. In a small home lab, I work on learning manipulation from human demonstrations with a low-cost SO-101 arm, using imitation policies like ACT and SmolVLA on the [LeRobot](https://github.com/huggingface/lerobot) stack. I also experiment with online reinforcement learning using learned reward models and human-in-the-loop feedback, all on a single GPU. I write up both the [technical setup](/blog/2026/robot-learning-setup/) and the [seven-month lab diary](/blog/2026/robot-rl-experiments/), dead ends included.
+I'm an AI researcher and co-founder based in Hamburg, splitting my time between medical AI software and getting a cheap robot arm to learn manipulation tasks.
 
-The other half of my work is taking models the last mile. At [Pharos Labs](https://pharoslabs.de) I lead Regulaido, where AI-generated regulatory documents have to survive real scrutiny — every claim traceable to a source, deployed into enterprise environments alongside the writers who use it. Before that I co-founded [AdaLab](https://adalab.ai), where our critical care prediction work was published in BRAIN and our generative music video product Plazmapunk reached 100,000 creators.
+At the [Attraktor](https://attraktor.org/) makerspace, a friend and I train a low-cost SO-101 arm on [LeRobot](https://github.com/huggingface/lerobot) using imitation learning (ACT, SmolVLA), online reinforcement learning with human feedback, and more recently pretrained video models as policy backbones. I've been writing up the [technical setup](/blog/2026/robot-learning-setup/), a [seven-month lab diary](/blog/2026/robot-rl-experiments/), and our [video-model experiments](/blog/2026/video-models-as-robot-policies/).
+
+For my day job, I co-founded [Pharos Labs](https://www.pharos-labs.com), where I lead engineering and AI for Regulaido. It's a workspace for medical writers handling regulatory documents where every generated claim links straight back to its source passage. Earlier I co-founded [AdaLab](https://adalab.ai), where our ICU prediction models were published in *Brain* and we built Plazmapunk, a music video generator that passed 100,000 creators.
 
 <img class="float-img" src="/assets/img/robot-arm.svg" alt="Curious robot arm" />
 
-The thread through all of it is one question: what makes a system adapt? I am drawn to mathematical formulations of curiosity, agents that set their own goals, and architectures that learn from their environment rather than just processing it — and to the much less glamorous work of making those ideas run reliably on real hardware, in front of real users.
+The problem that keeps pulling me back is how to build agents that actually adapt on their own: curiosity-driven exploration, self-generated goals, and architectures that keep learning from real interaction on messy hardware.

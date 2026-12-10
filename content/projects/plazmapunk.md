@@ -1,16 +1,16 @@
 ---
-title: PlazmaPunk
-description: AI-powered music video generator. Upload a track, pick a style, get a cinematic video in minutes.
+title: Plazmapunk
+description: Music video generator. Upload a track, pick a visual style, and get a video synced to the audio.
 img: /assets/img/plazmapunk-cover.webp
 importance: 1
 category: work
 ---
 
-[PlazmaPunk](https://plazmapunk.com) turns any song into an AI-generated music video. Users upload an MP3 or WAV, choose from styles like anime, cyberpunk, film noir, or oil painting, and receive a rendered video within minutes.
+[Plazmapunk](https://plazmapunk.com) turns an audio track (MP3 or WAV) into a generated music video. You pick a visual style (anime, cyberpunk, film noir, oil painting, etc.) and get a rendered video in a few minutes.
 
-Built with a generative AI pipeline that synchronizes visual transformations to audio features — beat detection drives scene transitions, spectral energy shapes the visual intensity, and style transfer networks handle the aesthetic. The platform supports a Scene Editor and Story Director for fine-grained creative control.
+The pipeline ties visual changes directly to the audio, using beat detection for scene cuts and spectral energy to modulate motion and intensity. A Scene Editor and Story Director let creators tweak individual sections when they want more control.
 
-Currently serving creators on a freemium model with tiers from free (20 daily credits) to Producer (3,000 daily credits). An API is available for developers who want to integrate video generation into their own products.
+It runs on a freemium credit model (from 20 daily free credits up to 3,000 on the Producer tier) and includes an API for developers.
 
 <div class="links">
   <a href="https://plazmapunk.com" class="btn" role="button">Website</a>

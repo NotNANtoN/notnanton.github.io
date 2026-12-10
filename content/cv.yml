@@ -13,8 +13,8 @@
       institution: Universität Hamburg, Germany
       year: 2018 - 2023
       description:
-        - "Grade: 1.0 — Cum Laude"
-        - International, research-oriented program focused on artificial intelligence (5% acceptance rate).
+        - "Grade: 1.0 — Cum Laude (ranked 1st)"
+        - International, research-oriented program focused on artificial intelligence.
         - "Thesis: Domain Adaptation for Multi-Modal Foundation Models (at inovex GmbH)"
     - title: B.Sc. Artificial Intelligence
       institution: Rijksuniversiteit Groningen, Netherlands
@@ -43,18 +43,18 @@
   type: time_table
   contents:
     - title: Co-Founder and Head of AI
-      institution: PHAROS Labs
+      institution: Pharos Labs
       year: 2024 - present
       description:
-        - Developing Regulaido, an AI-powered platform for medical writing and regulatory document processing.
-        - AI-generated content with full source traceability — every claim traces back to a verifiable reference.
-        - Built SLR module for PubMed search, screening, and extraction.
+        - Developing Regulaido, an AI platform for medical writing and regulatory document processing.
+        - Source-traced AI generation where every claim links back to its reference passage.
+        - Built the Systematic Literature Review (SLR) module for PubMed search, screening, and extraction.
     - title: CTO and Co-Founder
-      institution: AdaLab.ai
+      institution: AdaLab
       year: 2020 - present
       description:
-        - Developed AI-based medical applications, including critical care prediction models published in BRAIN journal.
-        - Created Plazmapunk, an AI-powered music video generation product.
+        - Developed AI-based medical applications, including critical care prediction models published in Brain.
+        - Created Plazmapunk, an AI music video generator.
         - Now limited to occasional Plazmapunk maintenance and model updates.
     - title: Master Thesis
       institution: inovex GmbH, Hamburg
@@ -79,11 +79,21 @@
 - title: Talks & Presentations
   type: time_table
   contents:
+    - title: "Regulaido at health.tech Global Summit 2026"
+      institution: health.tech Global Summit, Basel
+      year: 2026
+      description:
+        - Presented Regulaido and our Systematic Literature Review module for PubMed search, screening, and extraction (Pharos Labs).
     - title: "Poster: Agentic AI for Regulatory Medical Writing"
       institution: DIA 2026
       year: 2026
       description:
         - Poster presentation on agentic AI workflows for regulatory document processing (Pharos Labs).
+    - title: "AI-Assisted Regulatory Writing"
+      institution: BPI Lifecycles
+      year: 2026
+      description:
+        - Talk and live demo of Regulaido covering source referencing and security architecture for pharma teams (Pharos Labs).
     - title: "Medical Writers Shouldn't Type. Coders Shouldn't Code."
       institution: "GDG Hamburg — From Code to Cure, Google Hamburg"
       year: 2026

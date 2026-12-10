@@ -1,9 +1,26 @@
+- title: Regulaido at health.tech Global Summit 2026
+  kind: Talk
+  date: March 2026
+  year: 2026
+  venue: health.tech Global Summit · Basel · Pharos Labs
+  description: Live presentation of Regulaido and our Systematic Literature Review module for PubMed search, screening, and extraction.
+  links: []
+
 - title: Agentic AI for Regulatory Medical Writing
   kind: Poster
-  date: '2026'
+  date: March 2026
   year: 2026
   venue: DIA 2026 · Pharos Labs
   icon: /assets/img/venues/dia.png
+  description: Poster presentation on agentic AI workflows for regulatory document processing.
+  links: []
+
+- title: AI-Assisted Regulatory Writing
+  kind: Talk
+  date: February 2026
+  year: 2026
+  venue: BPI Lifecycles · Pharos Labs
+  description: Live demo of Regulaido covering source referencing, hallucination mitigation, and security architecture for pharma teams.
   links: []
 
 - title: "Medical Writers Shouldn't Type. Coders Shouldn't Code."

@@ -4,4 +4,4 @@ date: 2025-08-01
 inline: false
 ---
 
-Our paper on machine learning classification of smoking behaviours — from social environment to the prefrontal cortex — was published in Addiction Biology.
+Our paper *Machine Learning Classification of Smoking Behaviours: From Social Environment to the Prefrontal Cortex* was published in Addiction Biology.

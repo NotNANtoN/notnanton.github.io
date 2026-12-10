@@ -10,45 +10,43 @@ tags:
 authors:
   - name: Anton Wiehe
     url: https://notnanton.github.io
-    affiliation: PHAROS Labs / AdaLab
+    affiliation: Pharos Labs / AdaLab
 featured: true
 thumbnail: /assets/img/video-vam/lora-ep19-contact-sheet.png
 giscus: true
 ---
 
-Can pretrained video representations help a robot learn actions from a few demonstrations? Video models are trained to predict how scenes change; I wanted to test whether those features also help with action learning. I tried NVIDIA Cosmos-Predict2 2B and Lightricks LTX-2.5 as feature extractors for an SO-101 learning to take a cube out of a box, using one RTX 4090.
+Can pretrained video models help a robot learn actions from a few dozen demonstrations? Since video models are trained to predict how scenes evolve, I wanted to see if their internal features carry over well to action prediction. I tested NVIDIA Cosmos-Predict2 2B and Lightricks LTX-2.5 as feature extractors for an SO-101 arm learning to pull a cube out of a box, all on a single RTX 4090.
 
-I evaluated predicted actions on held-out recordings; I have not measured task success on the robot yet. The implementation builds on [LeRobot](https://github.com/huggingface/lerobot) and [mimic-video](https://github.com/mimic-video/mimic-video). Upstream mimic-video couples a video world model with a from-scratch flow-matching DiT action decoder (referred to as World2Action). Video generation offers a useful visual check, but the policy has a different job: predict actions from internal features.
+So far I have only evaluated predicted actions offline on held-out recordings; real-robot success rates are still to come. The code builds on [LeRobot](https://github.com/huggingface/lerobot) and [mimic-video](https://github.com/mimic-video/mimic-video). Upstream mimic-video pairs a video world model with a flow-matching DiT action decoder trained from scratch (World2Action). Generating future video clips is handy for sanity-checking what the backbone knows, though the actual policy skips video generation and reads internal features straight from a single forward pass.
 
 <figure class="post-figure">
   <video controls loop muted playsinline preload="metadata" width="1920" height="544" poster="/assets/img/video-vam/cosmos-ep19-three-way.jpg">
     <source src="/assets/video/video-vam/cosmos-ep19-three-way.mp4" type="video/mp4">
   </video>
-  <figcaption>Left: base Cosmos. Center: video-LoRA Cosmos. Right: recorded ground truth. Both models receive the same five observed RGB frames and predict 5.6 seconds of future video. Episode 19 is a training example, not held-out evaluation.</figcaption>
+  <figcaption>Left: base Cosmos. Center: video-LoRA Cosmos. Right: recorded ground truth. Both models get the same five RGB frames and roll out 5.6 seconds of future video via repeated denoising. Shown on episode 19 from the training split.</figcaption>
 </figure>
-
-These clips use repeated denoising. The action policy does not generate videos: it reads features from a single backbone forward pass.
 
 ## Data and measurement
 
-The benchmark uses [hubnemo/cube_out_of_box_dataset, pinned to revision 243370c3c08bcbd860133c4a0d658ea7c1d2e77e](https://huggingface.co/datasets/hubnemo/cube_out_of_box_dataset/tree/243370c3c08bcbd860133c4a0d658ea7c1d2e77e): the v1 dataset, not v2. There are 40 episodes: 32 training episodes (0–31) and eight validation episodes (32–39). Evaluation uses 88 sampled observation windows, a 30-step action horizon, and single-camera observations at 10 Hz and 480×640 resolution.
+All runs use [hubnemo/cube_out_of_box_dataset (v1, pinned to revision 243370c3c08bcbd860133c4a0d658ea7c1d2e77e)](https://huggingface.co/datasets/hubnemo/cube_out_of_box_dataset/tree/243370c3c08bcbd860133c4a0d658ea7c1d2e77e). It has 40 episodes: 32 for training (0–31) and 8 for validation (32–39). Evaluation runs over 88 sampled observation windows with a 30-step action horizon and single-camera 480×640 input at 10 Hz.
 
-The metric is masked global aggregate RMSE over valid action targets; lower is better. It combines five angular joints with a gripper channel scaled 0–100, so the aggregate is **not an angle in degrees**. Some runs used different preprocessing or evaluation settings, so the table below records the experiments rather than a definitive ranking.
+I score policies by masked global aggregate RMSE over valid action targets (lower is better). Because this mixes five joint angles with a 0–100 gripper channel, the number is an aggregate error across channels rather than degrees. A few runs also differed in preprocessing or evaluation details, so treat the table below as an experiment log rather than a strict leaderboard.
 
 ## From video features to actions
 
-Here, T counts latent frames, not RGB frames. The two Cosmos paths use the same video-LoRA backbone, but different input lengths and policy features.
+In the diagram below, `T` is the number of VAE latent frames. Both Cosmos paths use the same video-LoRA backbone, with different input lengths and feature pooling.
 
 <figure class="post-figure">
   <iframe src="/assets/interactive/cosmos-feature-paths.html" title="Interactive Cosmos feature paths: reference T=16 and proposed T=2" width="1200" height="800" loading="lazy" style="display:block;width:100%;height:800px;border:0;background:#fff"></iframe>
-  <figcaption>Switch paths to follow the layer-20 readout into SmolExpert. These undistilled paths share the video-LoRA weights; T=2 omits 14 latent noise slots. Timings cover feature extraction only, and pooling also changes. <a href="/assets/interactive/cosmos-feature-paths.html" target="_blank" rel="noopener">Open the interactive figure full size.</a></figcaption>
+  <figcaption>Switch paths to trace the layer-20 readout into SmolExpert. Both undistilled paths share the same video-LoRA weights, with T=2 dropping the 14 latent noise slots (and changing spatial pooling). Timings reflect feature extraction only. <a href="/assets/interactive/cosmos-feature-paths.html" target="_blank" rel="noopener">Open the interactive figure full size.</a></figcaption>
 </figure>
 
-To map video representations to robot trajectories, I benchmarked two action head architectures:
-1. **World2Action**: The native mimic-video action head, a flow-matching Diffusion Transformer trained from scratch to cross-attend to the video tokens.
-2. **SmolExpert**: An action head initialized from SmolVLA's pretrained action expert. It reads visual features through prefix key/value attention, combines them with current joint state, and predicts a 30-step action chunk via flow matching.
+To map video features to robot actions, I compared two action heads:
+1. **World2Action**: the native mimic-video head, a flow-matching Diffusion Transformer trained from scratch with cross-attention to the video tokens.
+2. **SmolExpert**: an action head initialized from SmolVLA's pretrained action expert. It reads visual features via prefix key/value attention, combines them with current joint state, and predicts a 30-step action chunk with flow matching.
 
-I freeze the backbone and cache features before training the action head. That makes head experiments cheaper to repeat, but does not remove feature extraction during live operation. LTX uses a separate extractor with a block-34 feature tap.
+To iterate faster on the heads, I freeze the video backbone and cache its features to disk before training. That saves time during experiments, though on the real robot you still pay feature extraction latency every control cycle. LTX uses a separate extractor tapping block 34.
 
 ## Recorded results
 
@@ -62,39 +60,39 @@ I freeze the backbone and cache features before training the action head. That m
 | Video-LoRA Cosmos, T=2 + SmolExpert | 13.74 |
 | Frozen LTX-2.5 + SmolExpert | 13.84 |
 
-Two changes need separating. First, the action decoder: on identical frozen Cosmos features, replacing the native from-scratch mimic-video World2Action decoder with the pretrained SmolExpert action head improved the recorded score from 14.51 to 13.65. Reusing pretrained action weights from SmolVLA delivered superior performance over the from-scratch mimic-video DiT and converged quickly, reaching its best checkpoint in about 2.5 hours of head training.
+Two effects are worth separating here. First, on identical frozen Cosmos features, swapping mimic-video's from-scratch World2Action head for the pretrained SmolExpert head dropped RMSE from 14.51 to 13.65 and reached its best checkpoint in about 2.5 hours of head training.
 
-Task video adaptation was a separate experiment: train a video-prediction LoRA, freeze it, then train the action head. That run reached 13.06. However, a frozen Cosmos alternative using causal-prefix VAE encoding recorded 13.81 rather than the older 13.65. The preprocessing and evaluation history prevents treating the difference as a clean LoRA-only effect.
+Second, I tried adapting the video backbone to the task first by training a video-prediction LoRA, freezing it, and then training SmolExpert on top. That brought RMSE down to 13.06. The caveat is that a later frozen-Cosmos run using causal-prefix VAE encoding scored 13.81 instead of the earlier 13.65, so preprocessing differences muddy how much of that gap comes purely from the LoRA.
 
-One joint video/action training configuration performed poorly. That is evidence about that configuration, not proof that co-training is inherently wrong. Likewise, these results do not establish a general advantage for smaller models or better sample efficiency.
+I also tried one joint video/action co-training run and it did poorly. That only tells me that specific setup didn't work well; I wouldn't rule out co-training in general, or claim smaller models have a broad sample-efficiency edge from these runs alone.
 
 ## What got faster
 
-Cosmos feature extraction measured 1,163 ms for T=16 and 204 ms for T=2: a 5.7× speedup on these paths. The associated action error increased by 0.68, from 13.06 to 13.74. Because the policy also changes pooling and feature context, this is not a pure frame-count ablation.
+Cutting the latent length from T=16 to T=2 dropped Cosmos feature extraction from 1,163 ms to 204 ms (5.7× faster), at the cost of 0.68 higher RMSE (13.06 → 13.74). Keep in mind that pooling and feature context also changed between the two paths, and extraction time is only part of full end-to-end policy latency.
 
-The T=2 head reached its own best checkpoint after about 46 minutes of head training on cached features, excluding feature extraction and video-LoRA pretraining. Extraction latency is not end-to-end reaction time.
+On cached features, the T=2 head reached its best checkpoint in about 46 minutes (excluding feature extraction and video-LoRA pretraining).
 
 <figure class="post-figure" data-zoomable>
   <img src="/assets/img/video-vam/cosmos-t16-t2-training.svg" alt="Two stacked panels comparing validation action RMSE for T=16 and T=2 against optimizer steps and elapsed head-training loop time." loading="lazy">
-  <figcaption>Two archived single-seed W&B runs: T=16 with pool2 (blue) and T=2 unpooled (orange), using the same video-LoRA backbone, batch size 8, and 88 fixed held-out observation windows. Panels show validation action RMSE against optimizer steps and elapsed head-training loop time on cached features; time excludes video-LoRA training and cache creation.</figcaption>
+  <figcaption>Two archived single-seed W&B runs using the same video-LoRA backbone, batch size 8, and 88 held-out windows: T=16 with pool2 (blue) vs. T=2 unpooled (orange). Validation action RMSE is plotted against optimizer steps and elapsed head-training time on cached features.</figcaption>
 </figure>
 
-The T=2 run processed head-training steps faster, but did not reach every error threshold sooner. Cheaper feature extraction should also reduce cache-building time; comparable total cache-build timings were not recoverable for these runs.
+The T=2 head stepped faster, though it didn't beat T=16 to every error threshold in wall-clock time. Faster extraction should also cut cache-building time, though I didn't log directly comparable cache-build totals for those runs.
 
-For CPU-streamed LTX, reducing the latent sequence from eight frames to two barely changed extraction: 1,243 versus 1,228 ms. GPU-resident INT4 reached 780 ms, but its downstream policy quality has not been validated.
+For CPU-streamed LTX, shrinking the latent sequence from 8 frames to 2 barely moved the needle (1,243 vs. 1,228 ms). Moving to GPU-resident INT4 got extraction down to 780 ms, though I haven't evaluated downstream action accuracy on the quantized features yet.
 
 ## Representation distillation
 
-Distillation tries to keep the short inference path while training its features to resemble those from the longer path. Instead of using video-generation loss alone, I also tried matching features directly:
+To keep the fast T=2 path while recovering some of T=16's accuracy, I also tried distilling T=16's internal features directly into T=2:
 
-- A frozen T=16 teacher receives the same causal five-frame RGB input as the T=2 student. After the full-context forward, its layer-20 features from the **first two conditioning slots** become the targets; these are not future-video targets.
-- The student trains LoRA adapters in blocks 0–19 to match those cached teacher features with squared-error and cosine-similarity losses.
-- I then freeze the student, cache its features, and train the action head separately.
+- A frozen T=16 teacher takes the same five-frame causal RGB input as the T=2 student, runs its full-context pass, and saves layer-20 features from the **first two conditioning slots** as targets.
+- The student trains LoRA adapters in blocks 0–19 to match those cached teacher features with MSE and cosine-similarity losses.
+- I then freeze the student, cache its features, and train the action head as before.
 
-The initial runs improved action prediction. I want matched re-evaluations before quoting a score. Early experiments were muddied by a four-frame offset between teacher and student input windows. We also changed the training targets and auxiliary readout head, so those runs cannot tell us which change helped most.
+Early distillation runs improved action prediction, though I want matched re-evaluations before putting a number in the table. My first attempts had a four-frame offset bug between teacher and student windows, and I also tweaked the targets and auxiliary readout head at the same time, so I can't yet tell which piece mattered most.
 
 ## Limits and next tests
 
-This is one task and a small dataset. Posture/session statistics shift around episodes 20–24; an operator change or recalibration is a hypothesis, not an established cause. Validation lies after that shift. Sharing the confound does not guarantee that model rankings survive a cleaner split.
+All of this is on a single task and a 40-episode dataset. Posture and session statistics also shift around episodes 20–24 (possibly from an operator change or recalibration), and the validation split sits after that shift, so model rankings could move on a cleaner split.
 
-Next come matched evaluation and real-robot tests, including responsive replanning. Real-time chunking overlaps inference with execution and guides replacement chunks, but smoother chunk boundaries are not task accuracy. Guided end-to-end performance and robot success rates remain unverified.
+Next up are matched evaluations and actual rollouts on the SO-101, including responsive replanning with real-time chunking so inference overlaps with execution. Smoother chunk transitions should help on hardware, but the real test is whether the arm actually gets the cube out of the box.

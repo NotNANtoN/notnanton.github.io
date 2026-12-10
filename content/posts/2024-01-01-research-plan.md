@@ -8,7 +8,7 @@ tags:
 authors:
   - name: Anton Wiehe
     url: https://notnanton.github.io
-    affiliation: PHAROS Labs / AdaLab
+    affiliation: Pharos Labs / AdaLab
 featured: false
 giscus: true
 ---

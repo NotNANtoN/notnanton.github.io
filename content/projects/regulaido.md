@@ -1,18 +1,18 @@
 ---
 title: Regulaido
-description: AI writing assistant for medical writing teams — regulatory submissions, literature reviews, and market access dossiers with full traceability.
+description: AI assistant for medical writing teams working on regulatory submissions, literature reviews, and market access dossiers.
 img: /assets/img/regulaido-cover.webp
 importance: 2
 category: work
 ---
 
-[RegulaIDo](https://www.pharos-labs.com/regulaido/) is an AI-powered platform built for medical writing teams working on regulatory submissions, systematic literature reviews, and market access dossiers.
+[Regulaido](https://www.pharos-labs.com/regulaido/) is a workspace for medical writing teams handling regulatory submissions, systematic literature reviews, and market access dossiers.
 
-The core feature is an agentic AI chat with full traceability: users upload clinical documents and ask questions, and the AI responds with citations to exact source passages — eliminating hallucinations in a domain where accuracy is non-negotiable.
+Users upload clinical documents and work with an AI chat where every generated statement links directly back to the exact source passage it came from, so writers can check claims directly against the underlying study. It also includes a Systematic Literature Review module for PubMed search, screening, and data extraction.
 
-Built for regulated environments with ISO 27001 certification, Azure AD SSO, full audit trails, and validation support documentation designed for GxP processes. Users report efficiency gains up to 97% on complex medical writing tasks while maintaining regulatory compliance.
+It runs in regulated pharma environments with ISO 27001 certification, Azure AD SSO, full audit trails, and GxP validation documentation.
 
-Part of [Pharos Labs](https://www.pharos-labs.com), an AI company focused on medical writing and healthcare applications.
+Built at [Pharos Labs](https://www.pharos-labs.com).
 
 <div class="links">
   <a href="https://www.pharos-labs.com/regulaido/" class="btn" role="button">Website</a>
