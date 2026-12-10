@@ -14,37 +14,39 @@
 					(mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.classList.toggle('dark', dark);
 				document.documentElement.dataset.theme = mode;
+				const themeMeta = document.querySelector('meta[name="theme-color"]');
+				if (themeMeta) themeMeta.setAttribute('content', dark ? '#151319' : '#ffffff');
 			})();
 		</script>
-		<link href="/_app/immutable/entry/start.snJUljlz.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/start.DqGDl8Xc.js" rel="modulepreload">
 		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/Diqq5mv-.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DDECNZIG.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/B-JbFeLJ.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.CDw0We2O.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.Ca5zT1mC.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CAPEPKbq.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BNaUFUxA.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BKOdxgDf.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CxYO-6uf.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Dt5YFEc2.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/lFUeIR7f.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CF70dS_e.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.Myf3KE_V.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.BUNu5Pn2.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/K4xq3ahZ.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C5O56mZg.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Mhp_2dm3.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/qR6QVcGn.js" rel="modulepreload">
 		
-		<link href="/_app/immutable/assets/0.DqsLOPBF.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.pbvt0Xmv.css" rel="stylesheet">
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">
 			<script>
 				{
-					__sveltekit_14psb14 = {
+					__sveltekit_1itbkk1 = {
 						base: "",
-						version: "1796869221525"
+						version: "1796869484893"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.snJUljlz.js").then(async (kit) => {
-						kit.init(__sveltekit_14psb14);
-						const app = await import("/_app/immutable/entry/app.CDw0We2O.js");
+					import("/_app/immutable/entry/start.DqGDl8Xc.js").then(async (kit) => {
+						kit.init(__sveltekit_1itbkk1);
+						const app = await import("/_app/immutable/entry/app.Myf3KE_V.js");
 						kit.start(app, element);
 					});
 				}
