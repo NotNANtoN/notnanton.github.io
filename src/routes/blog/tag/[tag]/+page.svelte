@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Hash from '~icons/lucide/hash';
 	import type { PageProps } from './$types';
-	import PostCard from '$lib/components/PostCard.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import PostCard from '#lib/components/PostCard.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 </script>

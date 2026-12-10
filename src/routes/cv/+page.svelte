@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { CVEntry } from '$lib/types';
+	import type { CVEntry } from '#lib/types';
 	import type { PageProps } from './$types';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 

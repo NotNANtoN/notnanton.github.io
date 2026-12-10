@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import * as path from 'node:path';
 
-import type { Publication, PublicationLink } from '$lib/types';
+import type { Publication, PublicationLink } from '#lib/types';
 
 export type BibEntry = {
 	key: string;

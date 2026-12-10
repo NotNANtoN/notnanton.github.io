@@ -1,4 +1,4 @@
-import { listPosts, listTags } from '$lib/server/content';
+import { listPosts, listTags } from '#lib/server/content';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () => listTags().map(({ tag }) => ({ tag }));

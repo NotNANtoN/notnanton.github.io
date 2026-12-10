@@ -1,8 +1,8 @@
 <script lang="ts">
 	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import type { PageProps } from './$types';
-	import CardMedia from '$lib/components/CardMedia.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import CardMedia from '#lib/components/CardMedia.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 </script>
@@ -13,7 +13,7 @@
 	<header class="mx-auto mb-12 max-w-2xl text-center">
 		<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">Selected work</p>
 		<h1 class="text-4xl font-bold tracking-tight">Projects</h1>
-		<p class="mt-3 text-lg leading-8 text-muted">Products and tools built to turn ideas about intelligence into useful systems.</p>
+		<p class="mt-3 text-lg leading-8 text-muted">Products, tools, and hardware experiments I've built or co-founded.</p>
 	</header>
 
 	<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

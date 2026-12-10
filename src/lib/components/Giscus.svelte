@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { giscus } from '$lib/site';
+	import { giscus } from '#lib/site';
 
 	let { enabled, title }: { enabled: boolean; title: string } = $props();
 

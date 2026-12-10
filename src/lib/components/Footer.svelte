@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { site, socials } from '$lib/site';
+	import { site, socials } from '#lib/site';
 	import SocialLinks from './SocialLinks.svelte';
 </script>
 

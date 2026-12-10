@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import Menu from '~icons/lucide/menu';
 	import X from '~icons/lucide/x';
-	import { nav, site } from '$lib/site';
+	import { nav, site } from '#lib/site';
 	import ThemeToggle from './ThemeToggle.svelte';
 
 	let menuOpen = $state(false);

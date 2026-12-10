@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Github from '~icons/simple-icons/github';
 	import type { PageProps } from './$types';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 </script>

@@ -2,7 +2,7 @@
 	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import CalendarDays from '~icons/lucide/calendar-days';
 	import Clock3 from '~icons/lucide/clock-3';
-	import type { PostMeta } from '$lib/types';
+	import type { PostMeta } from '#lib/types';
 	import { formatDate } from './format';
 	import CardMedia from './CardMedia.svelte';
 	import TagChips from './TagChips.svelte';

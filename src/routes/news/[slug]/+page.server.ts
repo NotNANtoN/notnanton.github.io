@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { listNews } from '$lib/server/content';
+import { listNews } from '#lib/server/content';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = async () =>

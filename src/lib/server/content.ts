@@ -20,7 +20,7 @@ import type {
 	Repositories,
 	Talk,
 	TalkLink
-} from '$lib/types';
+} from '#lib/types';
 import { loadBib, toPublications, type BibIndex } from './bibtex';
 import { renderMarkdown } from './markdown';
 
@@ -49,7 +49,7 @@ let repositoriesCache: Repositories | undefined;
 let aboutCache: About | undefined;
 
 const VENUE_ICON_MATCHES: Array<{ match: string; icon: string }> = [
-	{ match: 'british journal of anaesthesia', icon: '/assets/img/venues/oup.png' },
+	{ match: 'british journal of anaesthesia', icon: '/assets/img/venues/elsevier.png' },
 	{ match: 'addiction biology', icon: '/assets/img/venues/wiley.png' },
 	{ match: 'journal of clinical monitoring', icon: '/assets/img/venues/springer.png' },
 	{ match: 'aacl', icon: '/assets/img/venues/acl.png' },

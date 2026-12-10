@@ -1,8 +1,8 @@
 <script lang="ts">
 	import CalendarDays from '~icons/lucide/calendar-days';
 	import type { PageProps } from './$types';
-	import SiteHead from '$lib/components/SiteHead.svelte';
-	import { formatDate } from '$lib/components/format';
+	import SiteHead from '#lib/components/SiteHead.svelte';
+	import { formatDate } from '#lib/components/format';
 
 	let { data }: PageProps = $props();
 </script>

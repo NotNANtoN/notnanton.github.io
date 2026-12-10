@@ -1,5 +1,5 @@
-import { site } from '$lib/site';
-import type { PostMeta } from '$lib/types';
+import { site } from '#lib/site';
+import type { PostMeta } from '#lib/types';
 
 function escapeXml(value: string): string {
 	return value

@@ -2,11 +2,11 @@
 	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import CalendarDays from '~icons/lucide/calendar-days';
 	import type { PageProps } from './$types';
-	import { site, socials } from '$lib/site';
-	import PostCard from '$lib/components/PostCard.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
-	import SocialLinks from '$lib/components/SocialLinks.svelte';
-	import { formatDate } from '$lib/components/format';
+	import { site, socials } from '#lib/site';
+	import PostCard from '#lib/components/PostCard.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
+	import SocialLinks from '#lib/components/SocialLinks.svelte';
+	import { formatDate } from '#lib/components/format';
 
 	let { data }: PageProps = $props();
 </script>

@@ -2,9 +2,9 @@
 	import ChevronDown from '~icons/lucide/chevron-down';
 	import MapPin from '~icons/lucide/map-pin';
 	import type { PageProps } from './$types';
-	import CardMedia from '$lib/components/CardMedia.svelte';
-	import LinkIcon from '$lib/components/LinkIcon.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import CardMedia from '#lib/components/CardMedia.svelte';
+	import LinkIcon from '#lib/components/LinkIcon.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 </script>

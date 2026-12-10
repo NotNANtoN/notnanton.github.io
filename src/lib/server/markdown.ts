@@ -20,7 +20,7 @@ import type { VFile } from 'vfile';
 import rehypeStringify from 'rehype-stringify';
 
 import { toReference, type BibIndex } from './bibtex';
-import type { Reference, TocItem } from '$lib/types';
+import type { Reference, TocItem } from '#lib/types';
 
 type MarkdownData = {
 	toc?: TocItem[];

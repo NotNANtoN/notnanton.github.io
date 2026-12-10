@@ -36,7 +36,7 @@ export type SocialLink = {
 };
 
 export const socials: SocialLink[] = [
-	{ name: 'GitHub', url: 'https://github.com/NotNaNtoN', icon: 'github' },
+	{ name: 'GitHub', url: 'https://github.com/NotNANtoN', icon: 'github' },
 	{
 		name: 'Google Scholar',
 		url: 'https://scholar.google.com/citations?user=XAgRA8sAAAAJ',

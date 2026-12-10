@@ -4,8 +4,8 @@
 	import Copy from '~icons/lucide/copy';
 	import ExternalLink from '~icons/lucide/external-link';
 	import FileText from '~icons/lucide/file-text';
-	import type { Publication } from '$lib/types';
-	import { site } from '$lib/site';
+	import type { Publication } from '#lib/types';
+	import { site } from '#lib/site';
 
 	let { publication }: { publication: Publication } = $props();
 	let expanded = $state(false);

@@ -4,11 +4,11 @@
 	import CalendarDays from '~icons/lucide/calendar-days';
 	import Clock3 from '~icons/lucide/clock-3';
 	import type { PageProps } from './$types';
-	import Giscus from '$lib/components/Giscus.svelte';
-	import Lightbox from '$lib/components/Lightbox.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
-	import TagChips from '$lib/components/TagChips.svelte';
-	import { formatDate } from '$lib/components/format';
+	import Giscus from '#lib/components/Giscus.svelte';
+	import Lightbox from '#lib/components/Lightbox.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
+	import TagChips from '#lib/components/TagChips.svelte';
+	import { formatDate } from '#lib/components/format';
 
 	let { data }: PageProps = $props();
 	let activeId = $state<string | null>(null);

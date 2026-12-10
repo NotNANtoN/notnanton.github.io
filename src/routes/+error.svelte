@@ -2,7 +2,7 @@
 	import CircleAlert from '~icons/lucide/circle-alert';
 	import Home from '~icons/lucide/home';
 	import { page } from '$app/state';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	const status = $derived(page.status);
 	const message = $derived(page.error?.message ?? 'This page does not exist or may have moved.');

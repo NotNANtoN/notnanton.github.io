@@ -1,13 +1,14 @@
 <script lang="ts">
 	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import type { PageProps } from './$types';
-	import PostCard from '$lib/components/PostCard.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import PostCard from '#lib/components/PostCard.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
+	import { site } from '#lib/site';
 
 	let { data }: PageProps = $props();
 </script>
 
-<SiteHead title="Blog" description="Thoughts on AGI, cognition, and intelligence." canonicalPath="/blog/" />
+<SiteHead title="Blog" description={site.blogDescription} canonicalPath="/blog/" />
 
 <div class="page-container">
 	<header class="mb-10">

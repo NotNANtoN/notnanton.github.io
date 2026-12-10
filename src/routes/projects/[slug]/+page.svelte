@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import type { PageProps } from './$types';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 	const isExternal = $derived(data.project.redirect?.startsWith('http') ?? false);

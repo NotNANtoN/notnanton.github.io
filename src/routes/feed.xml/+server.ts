@@ -1,5 +1,5 @@
-import { listPosts } from '$lib/server/content';
-import { buildFeed } from '$lib/server/feed';
+import { listPosts } from '#lib/server/content';
+import { buildFeed } from '#lib/server/feed';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

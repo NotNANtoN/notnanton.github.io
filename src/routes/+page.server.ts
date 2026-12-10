@@ -1,10 +1,10 @@
-import { homeSections } from '$lib/site';
+import { homeSections } from '#lib/site';
 import {
 	listNews,
 	listPosts,
 	listPublications,
 	loadAbout
-} from '$lib/server/content';
+} from '#lib/server/content';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

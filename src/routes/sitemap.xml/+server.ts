@@ -1,11 +1,11 @@
-import { site } from '$lib/site';
+import { site } from '#lib/site';
 import {
 	listNews,
 	listPosts,
 	listProjects,
 	listTags
-} from '$lib/server/content';
-import { buildSitemap } from '$lib/server/feed';
+} from '#lib/server/content';
+import { buildSitemap } from '#lib/server/feed';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

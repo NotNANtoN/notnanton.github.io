@@ -6,7 +6,7 @@
 	import Presentation from '~icons/lucide/presentation';
 	import Users from '~icons/lucide/users';
 	import Video from '~icons/lucide/video';
-	import type { TalkLink } from '$lib/types';
+	import type { TalkLink } from '#lib/types';
 
 	let { link }: { link: TalkLink } = $props();
 </script>

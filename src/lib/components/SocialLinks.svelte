@@ -4,7 +4,7 @@
 	import Rss from '~icons/lucide/rss';
 	import Scholar from '~icons/academicons/google-scholar';
 	import X from '~icons/simple-icons/x';
-	import type { SocialLink } from '$lib/site';
+	import type { SocialLink } from '#lib/site';
 
 	let { links }: { links: SocialLink[] } = $props();
 </script>

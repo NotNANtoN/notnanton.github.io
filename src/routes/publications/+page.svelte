@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import PublicationItem from '$lib/components/PublicationItem.svelte';
-	import SiteHead from '$lib/components/SiteHead.svelte';
+	import PublicationItem from '#lib/components/PublicationItem.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 
 	let { data }: PageProps = $props();
 </script>
