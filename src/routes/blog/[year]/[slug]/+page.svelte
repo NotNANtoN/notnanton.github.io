@@ -5,6 +5,7 @@
 	import Clock3 from '~icons/lucide/clock-3';
 	import type { PageProps } from './$types';
 	import Lightbox from '#lib/components/Lightbox.svelte';
+	import PostInteractive from '#lib/components/PostInteractive.svelte';
 	import SiteHead from '#lib/components/SiteHead.svelte';
 	import TagChips from '#lib/components/TagChips.svelte';
 	import { formatDate } from '#lib/components/format';
@@ -169,3 +170,4 @@
 </div>
 
 <Lightbox />
+<PostInteractive />

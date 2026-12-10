@@ -169,11 +169,12 @@
 }
 
 .dark .prose :where(pre.shiki) {
-	background-color: var(--shiki-dark-bg, var(--color-surface));
+	background-color: var(--shiki-dark-bg, var(--color-surface)) !important;
+	color: var(--shiki-dark, var(--color-ink)) !important;
 }
 
 .dark .prose :where(pre.shiki span) {
-	color: var(--shiki-dark, inherit);
+	color: var(--shiki-dark, inherit) !important;
 }
 
 .prose :where(table) {
@@ -204,4 +205,465 @@
 
 .prose :where(blockquote) {
 	border-inline-start-color: var(--color-accent);
+}
+
+/* Dark-background figures, target highlights, interactive math, monochrome tables & copy wrappers */
+.prose :where(figure.post-figure),
+.prose :where(section[id]),
+.prose :where(h2[id]),
+.prose :where(h3[id]) {
+	scroll-margin-top: 5.5rem;
+}
+
+.prose :where(figure.post-figure.dark-frame img) {
+	background: #0f1117;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 0.75rem;
+	box-shadow: 0 10px 28px rgb(15 17 23 / 12%);
+	transition:
+		border-color 220ms ease,
+		box-shadow 220ms ease;
+}
+
+.dark .prose :where(figure.post-figure.dark-frame img) {
+	border-color: #252c3d;
+	box-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+}
+
+.prose :where(figure.post-figure:target img) {
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+.prose :where(h2[id]:target),
+.prose :where(section[id]:target > h2) {
+	color: var(--color-accent);
+}
+
+.prose :where(.dircos-tldr),
+.prose :where(.dircos-callout) {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-inline-start: 3px solid var(--color-accent);
+	border-radius: 0.75rem;
+	padding: 1.05rem 1.25rem;
+	margin-block: 1.6rem;
+}
+
+.prose :where(.dircos-callout.warn) {
+	border-inline-start-color: #dc2626;
+}
+
+.dark .prose :where(.dircos-callout.warn) {
+	border-inline-start-color: #f87171;
+}
+
+.prose :where(.dircos-tldr-label) {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-accent);
+	margin-bottom: 0.5rem;
+}
+
+.prose :where(.dircos-tldr ul) {
+	margin: 0;
+}
+
+.prose :where(.dircos-tldr li:last-child) {
+	margin-bottom: 0;
+}
+
+.prose :where(.dircos-callout-title) {
+	font-weight: 700;
+	font-size: 0.96rem;
+	color: var(--color-ink);
+	margin-bottom: 0.35rem;
+}
+
+.prose :where(.dircos-callout p:last-child) {
+	margin-bottom: 0;
+}
+
+.prose :where(.dircos-formula) {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 0.75rem;
+	padding: 1.35rem 1.25rem 1.1rem;
+	margin-block: 1.6rem;
+	text-align: center;
+	color: var(--color-ink);
+	overflow-x: auto;
+}
+
+.dark .prose :where(.dircos-formula) {
+	background: #151923;
+	border-color: #252c3d;
+	color: #f8fafc;
+}
+
+.prose :where(.math-main) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	font-family: 'STIX Two Math', 'Cambria Math', Georgia, 'Times New Roman', serif;
+	font-size: 1.25rem;
+	line-height: 1.2;
+}
+
+.prose :where(.math-frac) {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	vertical-align: middle;
+	margin-inline: 0.12rem;
+}
+
+.prose :where(.math-num) {
+	padding: 0 0.35rem 0.22rem;
+	border-bottom: 1.25px solid currentColor;
+}
+
+.prose :where(.math-den) {
+	padding: 0.22rem 0.35rem 0;
+}
+
+.prose :where(.math-sum) {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1;
+	margin-inline: 0.1rem;
+}
+
+.prose :where(.math-sum-sym) {
+	font-size: 1.55rem;
+	line-height: 1;
+}
+
+.prose :where(.math-sum-sub) {
+	font-size: 0.74rem;
+	color: var(--color-muted);
+	margin-top: 0.15rem;
+}
+
+.prose :where(.math-vec) {
+	font-weight: 700;
+	font-style: normal;
+}
+
+.prose :where(.math-set) {
+	font-style: italic;
+	color: #2563eb;
+}
+
+.dark .prose :where(.math-set) {
+	color: #60a5fa;
+}
+
+.prose :where(button.math-var) {
+	appearance: none;
+	border: 0;
+	border-bottom: 1px dotted color-mix(in srgb, var(--color-muted) 60%, transparent);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	display: inline-block;
+	padding: 0.04rem 0.16rem;
+	border-radius: 0.3rem;
+	cursor: help;
+	transition:
+		background-color 150ms ease,
+		color 150ms ease,
+		border-color 150ms ease;
+}
+
+.prose :where(button.math-var:hover),
+.prose :where(button.math-var:focus-visible),
+.prose :where(button.math-var.is-linked) {
+	background: rgb(37 99 235 / 14%);
+	border-bottom-color: #2563eb;
+	color: #1d4ed8;
+	outline: none;
+}
+
+.dark .prose :where(button.math-var:hover),
+.dark .prose :where(button.math-var:focus-visible),
+.dark .prose :where(button.math-var.is-linked) {
+	background: rgb(96 165 250 / 20%);
+	border-bottom-color: #60a5fa;
+	color: #bfdbfe;
+}
+
+.prose :where(button.math-var[data-sym='v_pred']:hover),
+.prose :where(button.math-var[data-sym='v_pred'].is-linked),
+.prose :where(button.math-var[data-sym='a_pred']:hover),
+.prose :where(button.math-var[data-sym='a_pred'].is-linked) {
+	background: rgb(5 150 105 / 14%);
+	border-bottom-color: #059669;
+	color: #047857;
+}
+
+.dark .prose :where(button.math-var[data-sym='v_pred']:hover),
+.dark .prose :where(button.math-var[data-sym='v_pred'].is-linked),
+.dark .prose :where(button.math-var[data-sym='a_pred']:hover),
+.dark .prose :where(button.math-var[data-sym='a_pred'].is-linked) {
+	background: rgb(52 211 153 / 20%);
+	border-bottom-color: #34d399;
+	color: #a7f3d0;
+}
+
+.prose :where(button.math-var[data-sym='v_gt']:hover),
+.prose :where(button.math-var[data-sym='v_gt'].is-linked),
+.prose :where(button.math-var[data-sym='a_gt']:hover),
+.prose :where(button.math-var[data-sym='a_gt'].is-linked) {
+	background: rgb(124 58 237 / 14%);
+	border-bottom-color: #7c3aed;
+	color: #6d28d9;
+}
+
+.dark .prose :where(button.math-var[data-sym='v_gt']:hover),
+.dark .prose :where(button.math-var[data-sym='v_gt'].is-linked),
+.dark .prose :where(button.math-var[data-sym='a_gt']:hover),
+.dark .prose :where(button.math-var[data-sym='a_gt'].is-linked) {
+	background: rgb(167 139 250 / 22%);
+	border-bottom-color: #a78bfa;
+	color: #ddd6fe;
+}
+
+.prose :where(button.math-var[data-sym='eps']:hover),
+.prose :where(button.math-var[data-sym='eps'].is-linked) {
+	background: rgb(220 38 38 / 14%);
+	border-bottom-color: #dc2626;
+	color: #b91c1c;
+}
+
+.dark .prose :where(button.math-var[data-sym='eps']:hover),
+.dark .prose :where(button.math-var[data-sym='eps'].is-linked) {
+	background: rgb(248 113 113 / 20%);
+	border-bottom-color: #f87171;
+	color: #fecaca;
+}
+
+.prose :where(.formula-defs) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.45rem 1.75rem;
+	margin-top: 1rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--color-border);
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
+	color: var(--color-muted);
+	line-height: 1.5;
+}
+
+.prose :where(.formula-defs .def-math) {
+	font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif;
+	color: var(--color-ink);
+	font-size: 0.96rem;
+}
+
+.dark .prose :where(.formula-defs .def-math) {
+	color: #f8fafc;
+}
+
+.prose :where(.formula-hint) {
+	margin-top: 0.55rem;
+	font-family: var(--font-sans);
+	font-size: 0.76rem;
+	color: var(--color-muted);
+}
+
+.math-tooltip {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	z-index: 999;
+	max-width: min(290px, calc(100vw - 24px));
+	padding: 0.65rem 0.85rem;
+	border-radius: 0.55rem;
+	background: rgb(15 17 23 / 96%);
+	border: 1px solid #334155;
+	color: #e6ebf5;
+	box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+	backdrop-filter: blur(8px);
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(4px);
+	transition:
+		opacity 140ms ease,
+		transform 140ms ease;
+	text-align: left;
+	font-family: var(--font-sans);
+}
+
+.math-tooltip.visible {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.math-tooltip-title {
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: #f8fafc;
+	margin-bottom: 0.22rem;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.math-tooltip-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	display: inline-block;
+	flex-shrink: 0;
+}
+
+.math-tooltip-body {
+	font-size: 0.8rem;
+	line-height: 1.45;
+	color: #cbd5e1;
+}
+
+.prose :where(.code-wrap) {
+	margin: 1.4rem 0 1.65rem;
+	border-radius: 0.75rem;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	overflow: hidden;
+}
+
+.prose :where(.code-header) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.5rem 0.9rem;
+	background: var(--color-surface);
+	border-bottom: 1px solid var(--color-border);
+	font-size: 0.8rem;
+	color: var(--color-muted);
+	font-family: var(--font-mono);
+}
+
+.prose :where(.code-wrap pre) {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+
+.prose :where(.copy-btn) {
+	background: transparent;
+	border: 1px solid var(--color-border-strong);
+	color: var(--color-muted);
+	font-family: var(--font-sans);
+	font-size: 0.75rem;
+	font-weight: 600;
+	padding: 0.2rem 0.6rem;
+	border-radius: 0.375rem;
+	cursor: pointer;
+	transition:
+		color 150ms ease,
+		border-color 150ms ease;
+}
+
+.prose :where(.copy-btn:hover),
+.prose :where(.copy-btn[data-copied='true']) {
+	color: var(--color-accent);
+	border-color: var(--color-accent);
+}
+
+.prose :where(.dircos-table-wrap) {
+	overflow-x: auto;
+	margin: 1.5rem 0 0.85rem;
+	border: 1px solid var(--color-border);
+	border-radius: 0.75rem;
+	background: var(--color-surface);
+}
+
+.prose :where(.dircos-table-wrap table) {
+	display: table;
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.prose :where(.dircos-table-wrap th),
+.prose :where(.dircos-table-wrap td) {
+	padding: 0.72rem 1rem;
+	text-align: left;
+	border-bottom: 1px solid var(--color-border);
+	white-space: nowrap;
+}
+
+.prose :where(.dircos-table-wrap th) {
+	font-size: 0.84rem;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0.01em;
+	color: var(--color-muted);
+	background: color-mix(in srgb, var(--color-ink) 3%, transparent);
+}
+
+.prose :where(.dircos-table-wrap tbody tr:last-child td) {
+	border-bottom: none;
+}
+
+.prose :where(.dircos-table-wrap tr.section-sep td) {
+	border-top: 1.5px solid var(--color-border-strong);
+}
+
+.prose :where(.dircos-table-wrap th.num),
+.prose :where(.dircos-table-wrap td.num) {
+	text-align: right;
+}
+
+.prose :where(.dircos-table-wrap td.muted-row) {
+	color: var(--color-muted);
+}
+
+.prose :where(.dircos-table-wrap td.strong-val) {
+	color: var(--color-ink);
+	font-weight: 650;
+}
+
+.prose :where(.dircos-table-wrap .sub-note) {
+	color: var(--color-muted);
+	font-weight: 400;
+	font-size: 0.85em;
+}
+
+.prose :where(.dircos-table-note) {
+	font-size: 0.88rem;
+	line-height: 1.55;
+	color: var(--color-muted);
+	margin-top: 0;
+}
+
+.prose :where(details.cite-box) {
+	margin-top: 1.5rem;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 0.75rem;
+	padding: 0.8rem 1.05rem;
+}
+
+.prose :where(details.cite-box summary) {
+	cursor: pointer;
+	font-weight: 650;
+	color: var(--color-ink);
+	font-size: 0.95rem;
+}
+
+.prose :where(details.cite-box .code-wrap) {
+	margin: 0.85rem 0 0.2rem;
 }
