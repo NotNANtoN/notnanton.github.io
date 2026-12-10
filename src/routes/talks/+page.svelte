@@ -9,13 +9,19 @@
 	let { data }: PageProps = $props();
 </script>
 
-<SiteHead title="Talks" description="Conference presentations, posters, and invited talks." canonicalPath="/talks/" />
+<SiteHead
+	title="Talks"
+	description="Conference presentations, posters, and invited talks."
+	canonicalPath="/talks/"
+/>
 
 <div class="page-container">
 	<header class="mb-12">
 		<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">Presentations</p>
 		<h1 class="text-4xl font-bold tracking-tight">Talks</h1>
-		<p class="mt-3 max-w-2xl text-lg leading-8 text-muted">Conference presentations, posters, and invited talks.</p>
+		<p class="mt-3 max-w-2xl text-lg leading-8 text-muted">
+			Conference presentations, posters, and invited talks.
+		</p>
 	</header>
 
 	<div class="space-y-12">
@@ -24,7 +30,8 @@
 				<h2 id={`talks-${group.year}`} class="mb-5 text-2xl font-semibold">{group.year}</h2>
 				<div class="space-y-4">
 					{#each group.talks as talk (talk.title + talk.date)}
-						{@const mediaLink = talk.links.find((link) => link.name.toLowerCase() === 'pdf') ?? talk.links[0]}
+						{@const mediaLink =
+							talk.links.find((link) => link.name.toLowerCase() === 'pdf') ?? talk.links[0]}
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 						<article
 							tabindex="0"
@@ -32,7 +39,9 @@
 						>
 							<div class="flex items-start gap-3">
 								{#if talk.icon}
-									<div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface">
+									<div
+										class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface"
+									>
 										<img
 											class="size-6 object-contain"
 											src={talk.icon}
@@ -45,17 +54,25 @@
 								{/if}
 								<div class="min-w-0 flex-1">
 									<div class="flex flex-wrap items-center gap-2">
-										<span class="rounded-full bg-accent/10 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-accent">{talk.kind}</span>
+										<span
+											class="rounded-full bg-accent/10 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-accent"
+										>
+											{talk.kind}
+										</span>
 										<span class="text-sm text-muted">{talk.date}</span>
 									</div>
 									<div class="mt-1 flex items-start gap-2">
-										<h3 class="min-w-0 flex-1 text-base font-semibold leading-6 tracking-tight">{talk.title}</h3>
+										<h3 class="min-w-0 flex-1 text-base font-semibold leading-6 tracking-tight">
+											{talk.title}
+										</h3>
 										<ChevronDown
 											class="mt-1 size-4 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180"
 											aria-hidden="true"
 										/>
 									</div>
-									<p class="mt-1 inline-flex items-start gap-1.5 text-sm text-muted"><MapPin class="mt-0.5 shrink-0" width={15} height={15} />{talk.venue}</p>
+									<p class="mt-1 inline-flex items-start gap-1.5 text-sm text-muted">
+										<MapPin class="mt-0.5 shrink-0" width={15} height={15} />{talk.venue}
+									</p>
 								</div>
 							</div>
 

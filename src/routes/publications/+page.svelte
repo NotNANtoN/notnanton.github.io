@@ -6,7 +6,11 @@
 	let { data }: PageProps = $props();
 </script>
 
-<SiteHead title="Publications" description="Research publications by Anton Wiehe." canonicalPath="/publications/" />
+<SiteHead
+	title="Publications"
+	description="Research publications by Anton Wiehe."
+	canonicalPath="/publications/"
+/>
 
 <div class="page-container">
 	<header class="mb-12">

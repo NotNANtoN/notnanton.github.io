@@ -14,6 +14,8 @@
 					(mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 				document.documentElement.classList.toggle('dark', dark);
 				document.documentElement.dataset.theme = mode;
+				const themeMeta = document.querySelector('meta[name="theme-color"]');
+				if (themeMeta) themeMeta.setAttribute('content', dark ? '#151319' : '#ffffff');
 			})();
 		</script>
 		%sveltekit.head%

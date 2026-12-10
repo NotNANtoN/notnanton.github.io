@@ -7,7 +7,12 @@
 	const isExternal = $derived(data.project.redirect?.startsWith('http') ?? false);
 </script>
 
-<SiteHead title={data.project.title} description={data.project.description} canonicalPath={data.project.url} />
+<SiteHead
+	title={data.project.title}
+	description={data.project.description}
+	canonicalPath={data.project.url}
+	image={data.project.img}
+/>
 
 <svelte:head>
 	{#if data.project.redirect}
@@ -31,9 +36,16 @@
 	</div>
 {:else}
 	<div class="page-container">
-		<a class="mb-8 inline-flex items-center gap-1 text-sm font-semibold no-underline" href="/projects/">← All projects</a>
+		<a
+			class="mb-8 inline-flex items-center gap-1 text-sm font-semibold no-underline"
+			href="/projects/"
+		>
+			← All projects
+		</a>
 		<header class="mb-10">
-			<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">{data.project.category}</p>
+			<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+				{data.project.category}
+			</p>
 			<h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{data.project.title}</h1>
 			<p class="mt-4 text-lg leading-8 text-muted">{data.project.description}</p>
 		</header>

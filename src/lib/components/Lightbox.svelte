@@ -35,6 +35,10 @@
 		>
 			<span aria-hidden="true">×</span>
 		</button>
-		<img class="max-h-[90vh] max-w-full rounded-lg object-contain" src={activeSrc} alt={activeAlt} />
+		<img
+			class="max-h-[90vh] max-w-full rounded-lg object-contain"
+			src={activeSrc}
+			alt={activeAlt}
+		/>
 	</div>
 {/if}

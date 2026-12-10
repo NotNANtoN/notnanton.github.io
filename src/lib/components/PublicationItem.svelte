@@ -33,12 +33,16 @@
 	class="group card-surface overflow-hidden p-3 transition hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:p-4"
 >
 	<div class="flex items-start gap-3">
-		<span class="mt-0.5 inline-flex min-h-6 shrink-0 items-center rounded-full bg-accent/10 px-2 text-[0.625rem] font-bold uppercase tracking-wide text-accent">
+		<span
+			class="mt-0.5 inline-flex min-h-6 shrink-0 items-center rounded-full bg-accent/10 px-2 text-[0.625rem] font-bold uppercase tracking-wide text-accent"
+		>
 			{publication.abbr ?? publication.type.slice(0, 4)}
 		</span>
 		<div class="min-w-0 flex-1">
 			<div class="flex items-start gap-2">
-				<h3 class="min-w-0 flex-1 text-base font-semibold leading-6 tracking-tight">{publication.title}</h3>
+				<h3 class="min-w-0 flex-1 text-base font-semibold leading-6 tracking-tight">
+					{publication.title}
+				</h3>
 				<ChevronDown
 					class={[
 						'mt-1 size-4 shrink-0 text-muted transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180',
@@ -108,14 +112,22 @@
 						<ExternalLink width={14} height={14} />{link.name}
 					</a>
 				{/each}
-				<button type="button" class="icon-link" aria-expanded={bibtexOpen} onclick={() => (bibtexOpen = !bibtexOpen)}>
+				<button
+					type="button"
+					class="icon-link"
+					aria-expanded={bibtexOpen}
+					onclick={() => (bibtexOpen = !bibtexOpen)}
+				>
 					<FileText width={14} height={14} />BibTeX
 				</button>
 			</div>
 
 			{#if bibtexOpen}
 				<div class="relative mt-3">
-					<pre class="max-h-72 overflow-auto rounded-lg border border-border bg-surface p-4 pr-12 text-xs leading-5 text-ink"><code>{publication.bibtex}</code></pre>
+					<pre
+						class="max-h-72 overflow-auto rounded-lg border border-border bg-surface p-4 pr-12 text-xs leading-5 text-ink"><code
+							>{publication.bibtex}</code
+						></pre>
 					<button
 						type="button"
 						class="absolute right-2 top-2 inline-flex size-8 items-center justify-center rounded-md text-muted hover:bg-border/50 hover:text-accent"

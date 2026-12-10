@@ -13,7 +13,6 @@ authors:
     affiliation: Pharos Labs / AdaLab
 featured: true
 thumbnail: /assets/img/video-vam/lora-ep19-contact-sheet.png
-giscus: true
 ---
 
 Can pretrained video models help a robot learn actions from a few dozen demonstrations? Since video models are trained to predict how scenes evolve, I wanted to see if their internal features carry over well to action prediction. I tested NVIDIA Cosmos-Predict2 2B and Lightricks LTX-2.5 as feature extractors for an SO-101 arm learning to pull a cube out of a box, all on a single RTX 4090.
@@ -38,7 +37,7 @@ I score policies by masked global aggregate RMSE over valid action targets (lowe
 In the diagram below, `T` is the number of VAE latent frames. Both Cosmos paths use the same video-LoRA backbone, with different input lengths and feature pooling.
 
 <figure class="post-figure">
-  <iframe src="/assets/interactive/cosmos-feature-paths.html" title="Interactive Cosmos feature paths: reference T=16 and proposed T=2" width="1200" height="800" loading="lazy" style="display:block;width:100%;height:800px;border:0;background:#fff"></iframe>
+  <iframe src="/assets/interactive/cosmos-feature-paths.html" title="Interactive Cosmos feature paths: reference T=16 and proposed T=2" width="1200" height="800" loading="lazy" style="display:block;width:100%;height:800px;border:1px solid var(--color-border);border-radius:12px;background:#fff"></iframe>
   <figcaption>Switch paths to trace the layer-20 readout into SmolExpert. Both undistilled paths share the same video-LoRA weights, with T=2 dropping the 14 latent noise slots (and changing spatial pooling). Timings reflect feature extraction only. <a href="/assets/interactive/cosmos-feature-paths.html" target="_blank" rel="noopener">Open the interactive figure full size.</a></figcaption>
 </figure>
 

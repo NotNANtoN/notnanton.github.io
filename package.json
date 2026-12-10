@@ -21,7 +21,10 @@
 	"type": "module",
 	"imports": {
 		"#lib": "./src/lib",
-		"#lib/*": ["./src/lib/*", "./src/lib/*.ts"]
+		"#lib/*": [
+			"./src/lib/*",
+			"./src/lib/*.ts"
+		]
 	},
 	"bugs": {
 		"url": "https://github.com/NotNANtoN/notnanton.github.io/issues"

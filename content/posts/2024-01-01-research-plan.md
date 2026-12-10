@@ -10,7 +10,6 @@ authors:
     url: https://notnanton.github.io
     affiliation: Pharos Labs / AdaLab
 featured: false
-giscus: true
 ---
 
 ## Overview

@@ -1,10 +1,5 @@
 import { site } from '#lib/site';
-import {
-	listNews,
-	listPosts,
-	listProjects,
-	listTags
-} from '#lib/server/content';
+import { listNews, listPosts, listProjects, listTags } from '#lib/server/content';
 import { buildSitemap } from '#lib/server/feed';
 import type { RequestHandler } from './$types';
 

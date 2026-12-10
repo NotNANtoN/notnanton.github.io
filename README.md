@@ -38,7 +38,7 @@ after editing.
 | `static/assets/`                  | Images and video                                                 |
 
 Post front matter supports `title`, `description`, `date`, `tags`, `authors`, `featured`,
-`thumbnail`, `giscus` and `bibliography`. Citations use `<d-cite key="key"></d-cite>` and resolve
+`thumbnail` and `bibliography`. Citations use `<d-cite key="key"></d-cite>` and resolve
 against the post's `bibliography` file; math uses `$...$` and `$$...$$`.
 
 ## Deployment

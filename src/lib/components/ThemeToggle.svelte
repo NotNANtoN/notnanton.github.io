@@ -25,6 +25,8 @@
 			(nextMode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 		document.documentElement.classList.toggle('dark', isDark);
 		document.documentElement.dataset.theme = nextMode;
+		const themeMeta = document.querySelector('meta[name="theme-color"]');
+		if (themeMeta) themeMeta.setAttribute('content', isDark ? '#151319' : '#ffffff');
 		localStorage.setItem('theme', nextMode);
 	}
 </script>

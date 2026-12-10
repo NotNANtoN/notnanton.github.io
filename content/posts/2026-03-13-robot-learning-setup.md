@@ -12,7 +12,6 @@ authors:
     affiliation: Pharos Labs / AdaLab
 featured: true
 thumbnail: /assets/img/robot-cube-thumb.jpg
-giscus: true
 bibliography: 2026-03-13-robot-learning-setup.bib
 ---
 

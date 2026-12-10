@@ -6,7 +6,11 @@
 	let { data }: PageProps = $props();
 
 	function sectionId(title: string) {
-		return title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+		return title
+			.toLowerCase()
+			.trim()
+			.replace(/[^a-z0-9]+/g, '-')
+			.replace(/(^-|-$)/g, '');
 	}
 
 	function entryLabel(entry: CVEntry) {
@@ -42,7 +46,10 @@
 					<ul class="space-y-1 border-l border-border">
 						{#each data.sections as section (section.title)}
 							<li>
-								<a class="block border-l-2 border-transparent py-1.5 pl-3 text-sm text-muted no-underline hover:border-accent hover:text-accent" href={`#${sectionId(section.title)}`}>
+								<a
+									class="block border-l-2 border-transparent py-1.5 pl-3 text-sm text-muted no-underline hover:border-accent hover:text-accent"
+									href={`#${sectionId(section.title)}`}
+								>
 									{section.title}
 								</a>
 							</li>
@@ -54,8 +61,14 @@
 
 		<div class="min-w-0 space-y-6">
 			{#each data.sections as section (section.title)}
-				<section id={sectionId(section.title)} class="card-surface scroll-mt-24 p-5 sm:p-6" aria-labelledby={`${sectionId(section.title)}-heading`}>
-					<h2 id={`${sectionId(section.title)}-heading`} class="mb-5 text-xl font-semibold">{section.title}</h2>
+				<section
+					id={sectionId(section.title)}
+					class="card-surface scroll-mt-24 p-5 sm:p-6"
+					aria-labelledby={`${sectionId(section.title)}-heading`}
+				>
+					<h2 id={`${sectionId(section.title)}-heading`} class="mb-5 text-xl font-semibold">
+						{section.title}
+					</h2>
 
 					{#if section.type === 'map'}
 						<dl class="divide-y divide-border">
@@ -70,7 +83,11 @@
 						<div class="space-y-6">
 							{#each section.contents as entry, index (entry.title ?? entry.year ?? index)}
 								<div class="relative border-l-2 border-accent/25 pl-5">
-									{#if entry.year}<span class="mb-1 inline-block rounded-full bg-accent/10 px-2.5 py-1 text-xs font-bold text-accent">{entry.year}</span>{/if}
+									{#if entry.year}<span
+											class="mb-1 inline-block rounded-full bg-accent/10 px-2.5 py-1 text-xs font-bold text-accent"
+										>
+											{entry.year}
+										</span>{/if}
 									{#if entry.title}<h3 class="font-semibold">{entry.title}</h3>{/if}
 									{#if entry.institution}<p class="text-sm text-muted">{entry.institution}</p>{/if}
 									{#if bullets(entry).length > 0}

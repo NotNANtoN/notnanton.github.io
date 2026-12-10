@@ -36,7 +36,7 @@ const ACCENTS: Record<string, Record<string, string>> = {
 	'^': { a: 'â', e: 'ê', i: 'î', o: 'ô', u: 'û', A: 'Â', E: 'Ê', I: 'Î', O: 'Ô', U: 'Û' },
 	'=': { a: 'ā', e: 'ē', i: 'ī', o: 'ō', u: 'ū', A: 'Ā', E: 'Ē', I: 'Ī', O: 'Ō', U: 'Ū' },
 	'.': { z: 'ż', Z: 'Ż' },
-	'v': { c: 'č', s: 'š', z: 'ž', C: 'Č', S: 'Š', Z: 'Ž' }
+	v: { c: 'č', s: 'š', z: 'ž', C: 'Č', S: 'Š', Z: 'Ž' }
 };
 
 function findEntryEnd(source: string, openingBrace: number): number {
@@ -325,8 +325,7 @@ function venueHtml(entry: BibEntry): string {
 
 	if (entry.type === 'mastersthesis' || entry.type === 'phdthesis') {
 		const thesisType =
-			field(entry, 'type') ??
-			(entry.type === 'phdthesis' ? 'PhD Thesis' : "Master's Thesis");
+			field(entry, 'type') ?? (entry.type === 'phdthesis' ? 'PhD Thesis' : "Master's Thesis");
 		return `${school ? `<em>${escapeHtml(school)}</em>` : ''}${school ? ', ' : ''}${escapeHtml(
 			thesisType
 		)}`;

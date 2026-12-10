@@ -42,7 +42,6 @@ export type PostMeta = {
 	thumbnail?: string;
 	/** Human readable, e.g. "12 min read". */
 	readingTime: string;
-	giscus: boolean;
 };
 
 export type Post = PostMeta & {

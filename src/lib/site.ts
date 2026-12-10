@@ -54,24 +54,6 @@ export const nav = [
 	{ title: 'CV', href: '/cv/' }
 ];
 
-/**
- * Giscus comments. `categoryId` and `repoId` are required by giscus; while they are
- * empty the comment widget stays disabled instead of rendering a broken iframe.
- */
-export const giscus = {
-	repo: 'NotNANtoN/notnanton.github.io',
-	repoId: '',
-	category: 'Comments',
-	categoryId: '',
-	mapping: 'title',
-	strict: '1',
-	reactionsEnabled: '1',
-	inputPosition: 'bottom' as const,
-	get enabled() {
-		return this.repoId !== '' && this.categoryId !== '';
-	}
-};
-
 export const homeSections = {
 	newsLimit: 5,
 	latestPostsLimit: 3

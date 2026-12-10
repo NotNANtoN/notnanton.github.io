@@ -4,7 +4,6 @@
 	import CalendarDays from '~icons/lucide/calendar-days';
 	import Clock3 from '~icons/lucide/clock-3';
 	import type { PageProps } from './$types';
-	import Giscus from '#lib/components/Giscus.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import SiteHead from '#lib/components/SiteHead.svelte';
 	import TagChips from '#lib/components/TagChips.svelte';
@@ -35,23 +34,41 @@
 	});
 </script>
 
-<SiteHead title={data.post.title} description={data.post.description} canonicalPath={data.post.url} />
+<SiteHead
+	title={data.post.title}
+	description={data.post.description}
+	canonicalPath={data.post.url}
+	image={data.post.thumbnail}
+/>
 
 <div class="wide-container">
 	<header class="mx-auto mb-10 max-w-3xl">
-		<a class="mb-5 inline-flex items-center gap-1 text-sm font-semibold no-underline" href="/blog/">← Back to blog</a>
+		<a class="mb-5 inline-flex items-center gap-1 text-sm font-semibold no-underline" href="/blog/">
+			← Back to blog
+		</a>
 		<h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{data.post.title}</h1>
 		<p class="mt-4 max-w-2xl text-lg leading-8 text-muted">{data.post.description}</p>
 		<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-			<span class="inline-flex items-center gap-1.5"><CalendarDays width={16} height={16} />{formatDate(data.post.date)}</span>
-			<span class="inline-flex items-center gap-1.5"><Clock3 width={16} height={16} />{data.post.readingTime}</span>
+			<span class="inline-flex items-center gap-1.5">
+				<CalendarDays width={16} height={16} />{formatDate(data.post.date)}
+			</span>
+			<span class="inline-flex items-center gap-1.5">
+				<Clock3 width={16} height={16} />{data.post.readingTime}
+			</span>
 		</div>
 		{#if data.post.authors.length > 0}
 			<div class="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4">
 				{#each data.post.authors as author (author.name)}
 					<div class="text-sm">
 						{#if author.url}
-							<a class="font-semibold no-underline" href={author.url} target="_blank" rel="noreferrer">{author.name}</a>
+							<a
+								class="font-semibold no-underline"
+								href={author.url}
+								target="_blank"
+								rel="noreferrer"
+							>
+								{author.name}
+							</a>
 						{:else}
 							<span class="font-semibold">{author.name}</span>
 						{/if}
@@ -101,11 +118,15 @@
 			{#if data.post.references.length > 0}
 				<section class="mt-14 border-t border-border pt-8" aria-labelledby="references-heading">
 					<h2 id="references-heading" class="text-2xl font-semibold">References</h2>
-					<ol class="mt-5 list-decimal space-y-4 pl-6 text-sm leading-6 text-muted marker:text-muted">
+					<ol
+						class="mt-5 list-decimal space-y-4 pl-6 text-sm leading-6 text-muted marker:text-muted"
+					>
 						{#each data.post.references as reference (reference.key)}
 							<li id={`ref-${reference.key}`} class="scroll-mt-24 pl-2">
 								{#if reference.url}
-									<a href={reference.url} target="_blank" rel="noreferrer">{@html reference.html}</a>
+									<a href={reference.url} target="_blank" rel="noreferrer">
+										{@html reference.html}
+									</a>
 								{:else}
 									{@html reference.html}
 								{/if}
@@ -115,24 +136,34 @@
 				</section>
 			{/if}
 
-			<div class="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:justify-between">
+			<div
+				class="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:justify-between"
+			>
 				{#if data.previous}
 					<a class="group max-w-xs no-underline" href={data.previous.url}>
-						<span class="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-muted"><ArrowLeft width={14} height={14} />Older</span>
-						<span class="font-semibold text-ink group-hover:text-accent">{data.previous.title}</span>
+						<span
+							class="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-muted"
+						>
+							<ArrowLeft width={14} height={14} />Older
+						</span>
+						<span class="font-semibold text-ink group-hover:text-accent">
+							{data.previous.title}
+						</span>
 					</a>
 				{:else}
 					<span></span>
 				{/if}
 				{#if data.next}
 					<a class="group max-w-xs text-right no-underline" href={data.next.url}>
-						<span class="mb-1 flex items-center justify-end gap-1 text-xs font-semibold uppercase tracking-wide text-muted">Newer<ArrowRight width={14} height={14} /></span>
+						<span
+							class="mb-1 flex items-center justify-end gap-1 text-xs font-semibold uppercase tracking-wide text-muted"
+						>
+							Newer<ArrowRight width={14} height={14} />
+						</span>
 						<span class="font-semibold text-ink group-hover:text-accent">{data.next.title}</span>
 					</a>
 				{/if}
 			</div>
-
-			<Giscus enabled={data.post.giscus} title={data.post.title} />
 		</div>
 	</div>
 </div>

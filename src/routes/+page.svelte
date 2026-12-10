@@ -31,7 +31,9 @@
 					alt={site.name}
 				/>
 				{#if data.about.profile.moreInfoHtml}
-					<div class="mt-3 text-center text-sm text-muted">{@html data.about.profile.moreInfoHtml}</div>
+					<div class="mt-3 text-center text-sm text-muted">
+						{@html data.about.profile.moreInfoHtml}
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -53,13 +55,18 @@
 				<ul class="divide-y divide-border">
 					{#each data.news as item (item.slug)}
 						<li class="grid gap-2 px-4 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4">
-							<time class="inline-flex items-center gap-1.5 pt-0.5 text-xs font-medium text-muted" datetime={item.date}>
+							<time
+								class="inline-flex items-center gap-1.5 pt-0.5 text-xs font-medium text-muted"
+								datetime={item.date}
+							>
 								<CalendarDays width={14} height={14} />{formatDate(item.date)}
 							</time>
 							{#if item.inline}
 								<div class="text-sm leading-6 text-ink">{@html item.html}</div>
 							{:else}
-								<a class="font-medium no-underline" href={item.url}>{item.title}<ArrowUpRight class="ml-1 inline" width={14} height={14} /></a>
+								<a class="font-medium no-underline" href={item.url}>
+									{item.title}<ArrowUpRight class="ml-1 inline" width={14} height={14} />
+								</a>
 							{/if}
 						</li>
 					{/each}
@@ -75,7 +82,9 @@
 			<h2 id="latest-posts-heading" class="text-2xl font-semibold tracking-tight">
 				<a class="text-ink no-underline hover:text-accent" href="/blog/">Latest posts</a>
 			</h2>
-			<a class="text-sm font-semibold no-underline" href="/blog/">View all <ArrowUpRight class="inline" width={14} height={14} /></a>
+			<a class="text-sm font-semibold no-underline" href="/blog/">
+				View all <ArrowUpRight class="inline" width={14} height={14} />
+			</a>
 		</div>
 		<div class="grid gap-5 md:grid-cols-3">
 			{#each data.posts as post (post.url)}
@@ -87,16 +96,22 @@
 	<section class="mb-16" aria-labelledby="selected-papers-heading">
 		<div class="mb-5 flex items-baseline justify-between gap-4">
 			<h2 id="selected-papers-heading" class="text-2xl font-semibold tracking-tight">
-				<a class="text-ink no-underline hover:text-accent" href="/publications/">Selected publications</a>
+				<a class="text-ink no-underline hover:text-accent" href="/publications/">
+					Selected publications
+				</a>
 			</h2>
-			<a class="text-sm font-semibold no-underline" href="/publications/">View all <ArrowUpRight class="inline" width={14} height={14} /></a>
+			<a class="text-sm font-semibold no-underline" href="/publications/">
+				View all <ArrowUpRight class="inline" width={14} height={14} />
+			</a>
 		</div>
 		<div class="space-y-4">
 			{#each data.selectedPublications as publication (publication.key)}
 				<article class="border-l-2 border-accent/40 pl-4">
 					<h3 class="font-semibold leading-6">{publication.title}</h3>
 					<p class="mt-1 text-sm text-muted">{publication.authors.join(', ')}</p>
-					<p class="mt-1 text-sm">{@html publication.venueHtml} <span class="text-muted">({publication.year})</span></p>
+					<p class="mt-1 text-sm">
+						{@html publication.venueHtml} <span class="text-muted">({publication.year})</span>
+					</p>
 				</article>
 			{/each}
 		</div>

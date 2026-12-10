@@ -7,6 +7,8 @@ export const load: PageServerLoad = ({ params }) => {
 	const tag = decodeURIComponent(params.tag);
 	return {
 		tag,
-		posts: listPosts().filter((post) => post.tags.some((item) => item.toLowerCase() === tag.toLowerCase()))
+		posts: listPosts().filter((post) =>
+			post.tags.some((item) => item.toLowerCase() === tag.toLowerCase())
+		)
 	};
 };

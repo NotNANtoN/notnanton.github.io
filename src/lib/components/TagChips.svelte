@@ -13,7 +13,9 @@
 					#{tag}
 				</a>
 			{:else}
-				<span class="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">#{tag}</span>
+				<span class="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+					#{tag}
+				</span>
 			{/if}
 		{/each}
 	</div>

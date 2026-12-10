@@ -224,8 +224,7 @@ function postMeta(file: string): PostMeta {
 		tags: stringList(data.tags, 'tags', file),
 		authors: authorsValue,
 		featured: booleanValue(data, 'featured', file, false),
-		readingTime: readingTime(body).text,
-		giscus: booleanValue(data, 'giscus', file, false)
+		readingTime: readingTime(body).text
 	};
 	if (thumbnail !== undefined) {
 		meta.thumbnail = assetPath(thumbnail, file);
