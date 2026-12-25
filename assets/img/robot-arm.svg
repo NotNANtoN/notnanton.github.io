@@ -1,21 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Base -->
-  <rect x="20" y="52" width="24" height="8" rx="3" fill="#4a5899"/>
-  <!-- Lower arm -->
-  <line x1="32" y1="52" x2="26" y2="32" stroke="#6b7dd4" stroke-width="7" stroke-linecap="round"/>
-  <!-- Elbow joint -->
-  <circle cx="26" cy="32" r="4.5" fill="#4a5899"/>
-  <!-- Upper arm - angled out curiously -->
-  <line x1="26" y1="32" x2="14" y2="14" stroke="#6b7dd4" stroke-width="7" stroke-linecap="round"/>
-  <!-- Wrist/head - tilted, curious -->
-  <circle cx="14" cy="14" r="7" fill="#4a5899"/>
-  <!-- Eye highlight ring -->
-  <circle cx="14" cy="13" r="4" fill="#e8ecff"/>
-  <!-- Pupil - looking to the side and up (curious) -->
-  <circle cx="15.5" cy="12" r="2" fill="#2a2a5a"/>
-  <!-- Tiny specular highlight -->
-  <circle cx="14.5" cy="11" r="0.8" fill="#fff"/>
-  <!-- Gripper fingers, slightly open -->
-  <line x1="8" y1="8" x2="5" y2="2" stroke="#4a5899" stroke-width="3" stroke-linecap="round"/>
-  <line x1="18" y1="8" x2="22" y2="3" stroke="#4a5899" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+	<!-- Pedestal base -->
+	<rect x="24" y="65" width="32" height="7" rx="2.5" fill="#f1eef5" stroke="#4b455a" stroke-width="2" />
+	<path d="M31 65v-5a9 9 0 0 1 18 0v5" fill="#f1eef5" stroke="#4b455a" stroke-width="2" />
+	<circle cx="40" cy="60" r="2.2" fill="#4b455a" />
+
+	<!-- Lower arm segment -->
+	<path d="M37.5 56.5 47 36.5l5 2.4-9.5 20" fill="#ffffff" stroke="#4b455a" stroke-width="2" stroke-linejoin="round" />
+
+	<!-- Elbow servo housing -->
+	<circle cx="49.5" cy="37.5" r="6" fill="#f1eef5" stroke="#4b455a" stroke-width="2" />
+	<circle cx="49.5" cy="37.5" r="2.1" fill="#4b455a" />
+
+	<!-- Upper arm segment angled curiously up-left -->
+	<path d="M46 33 27 21l-3.2 4.6 19 12" fill="#ffffff" stroke="#4b455a" stroke-width="2" stroke-linejoin="round" />
+
+	<!-- Wrist / curious optical head -->
+	<circle cx="25" cy="23" r="7.5" fill="#f1eef5" stroke="#4b455a" stroke-width="2" />
+	<circle cx="25" cy="23" r="4" fill="#ffffff" stroke="#4b455a" stroke-width="1.5" />
+	<!-- Orchid-magenta optical sensor pupil looking curiously -->
+	<circle cx="23.8" cy="22.1" r="2" fill="#b509ac" />
+	<circle cx="23.1" cy="21.4" r="0.65" fill="#ffffff" />
+
+	<!-- Articulated two-finger gripper -->
+	<path d="M18.5 19.5 11 14l2.5-5.5" stroke="#4b455a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+	<path d="M22.5 15.8 18 8.5l6.2-1.5" stroke="#4b455a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

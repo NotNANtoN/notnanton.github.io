@@ -1,0 +1,1 @@
+function e(e){let t=new Date(e);return new Intl.DateTimeFormat(`en`,{month:`short`,day:`numeric`,year:`numeric`,timeZone:`UTC`}).format(t)}function t(e){let t=new Date(e);return new Intl.DateTimeFormat(`en`,{month:`short`,year:`numeric`,timeZone:`UTC`}).format(t)}export{t as n,e as t};
