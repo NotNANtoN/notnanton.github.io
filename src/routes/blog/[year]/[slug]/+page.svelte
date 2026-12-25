@@ -1,8 +1,6 @@
 <script lang="ts">
 	import ArrowLeft from '~icons/lucide/arrow-left';
 	import ArrowRight from '~icons/lucide/arrow-right';
-	import CalendarDays from '~icons/lucide/calendar-days';
-	import Clock3 from '~icons/lucide/clock-3';
 	import type { PageProps } from './$types';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import PostInteractive from '#lib/components/PostInteractive.svelte';
@@ -43,19 +41,23 @@
 />
 
 <div class="wide-container">
-	<header class="mx-auto mb-10 max-w-3xl">
-		<a class="mb-5 inline-flex items-center gap-1 text-sm font-semibold no-underline" href="/blog/">
-			← Back to blog
+	<header class="mx-auto mb-10 max-w-3xl pt-2 lg:pt-4">
+		<a
+			class="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline transition-colors duration-150 hover:text-accent"
+			href="/blog/"
+		>
+			<ArrowLeft class="size-3.5" aria-hidden="true" />Back to blog
 		</a>
-		<h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{data.post.title}</h1>
+		<h1 class="text-4xl font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-5xl">
+			{data.post.title}
+		</h1>
 		<p class="mt-4 max-w-2xl text-lg leading-8 text-muted">{data.post.description}</p>
-		<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-			<span class="inline-flex items-center gap-1.5">
-				<CalendarDays width={16} height={16} />{formatDate(data.post.date)}
-			</span>
-			<span class="inline-flex items-center gap-1.5">
-				<Clock3 width={16} height={16} />{data.post.readingTime}
-			</span>
+		<div
+			class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tabular-nums text-muted"
+		>
+			<time datetime={data.post.date}>{formatDate(data.post.date)}</time>
+			<span aria-hidden="true">·</span>
+			<span>{data.post.readingTime}</span>
 		</div>
 		{#if data.post.authors.length > 0}
 			<div class="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4">
@@ -63,7 +65,7 @@
 					<div class="text-sm">
 						{#if author.url}
 							<a
-								class="font-semibold no-underline"
+								class="font-semibold text-ink no-underline transition-colors duration-150 hover:text-accent"
 								href={author.url}
 								target="_blank"
 								rel="noreferrer"
@@ -71,7 +73,7 @@
 								{author.name}
 							</a>
 						{:else}
-							<span class="font-semibold">{author.name}</span>
+							<span class="font-semibold text-ink">{author.name}</span>
 						{/if}
 						{#if author.affiliation}
 							<span class="block text-xs text-muted">{author.affiliation}</span>
@@ -80,7 +82,7 @@
 				{/each}
 			</div>
 		{/if}
-		<div class="mt-5"><TagChips tags={data.post.tags} /></div>
+		<div class="mt-4"><TagChips tags={data.post.tags} /></div>
 	</header>
 
 	<div class="grid gap-10 lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:gap-12">

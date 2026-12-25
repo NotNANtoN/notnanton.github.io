@@ -1,53 +1,48 @@
 <script lang="ts">
-	import ArrowUpRight from '~icons/lucide/arrow-up-right';
-	import CalendarDays from '~icons/lucide/calendar-days';
-	import Clock3 from '~icons/lucide/clock-3';
+	import ArrowRight from '~icons/lucide/arrow-right';
 	import type { PostMeta } from '#lib/types';
 	import { formatDate } from './format';
-	import CardMedia from './CardMedia.svelte';
-	import TagChips from './TagChips.svelte';
 
 	let { post }: { post: PostMeta } = $props();
 </script>
 
-<article
-	class="card-surface group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg"
->
-	<a href={post.url} class="block overflow-hidden no-underline" aria-label={`Read ${post.title}`}>
-		{#if post.thumbnail}
-			<CardMedia
+<article class="home-card home-post-card group flex h-full flex-col overflow-hidden rounded-2xl">
+	{#if post.thumbnail}
+		<div class="overflow-hidden bg-surface">
+			<img
+				class="block aspect-video w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
 				src={post.thumbnail}
-				class="rounded-t-xl transition duration-300 group-hover:scale-[1.02]"
+				alt=""
+				loading="lazy"
+				decoding="async"
 			/>
-		{:else}
-			<div
-				class="rounded-t-xl bg-gradient-to-br from-accent/15 via-surface to-surface"
-				style="aspect-ratio: 16/9;"
-			></div>
-		{/if}
-	</a>
-	<div class="flex flex-1 flex-col space-y-3 p-5">
-		<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-			<span class="inline-flex items-center gap-1">
-				<CalendarDays width={14} height={14} />{formatDate(post.date)}
-			</span>
-			<span class="inline-flex items-center gap-1">
-				<Clock3 width={14} height={14} />{post.readingTime}
-			</span>
 		</div>
-		<h2 class="text-xl font-semibold tracking-tight">
-			<a class="text-ink no-underline hover:text-accent" href={post.url}>{post.title}</a>
-		</h2>
-		<p class="line-clamp-3 text-sm leading-6 text-muted">{post.description}</p>
-		<div class="flex-1"></div>
-		<div class="flex items-end justify-between gap-4">
-			<TagChips tags={post.tags} />
+	{:else}
+		<div
+			class="aspect-video w-full border-b border-border bg-gradient-to-br from-accent/10 via-surface to-surface"
+		></div>
+	{/if}
+	<div class="flex flex-1 flex-col p-6">
+		<p class="font-mono text-xs tabular-nums text-muted">
+			{formatDate(post.date)} · {post.readingTime}
+		</p>
+		<h3 class="mt-2.5 text-xl font-semibold leading-snug tracking-[-0.02em] text-ink">
 			<a
-				class="inline-flex shrink-0 items-center gap-1 text-sm font-semibold no-underline"
+				class="card-link text-ink no-underline transition-colors duration-150 group-hover:text-accent"
 				href={post.url}
 			>
-				Read <ArrowUpRight width={15} height={15} />
+				{post.title}
 			</a>
-		</div>
+		</h3>
+		<p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted">
+			{post.description}
+		</p>
+		<span
+			class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-accent transition-colors duration-150 group-hover:text-accent-hover"
+			aria-hidden="true"
+		>
+			Read
+			<ArrowRight class="size-4 transition-transform duration-150 group-hover:translate-x-1" />
+		</span>
 	</div>
 </article>

@@ -3,8 +3,14 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#f8f7fa" />
 		<link rel="icon" href="/assets/img/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500&display=swap"
+		/>
 		<script>
 			(() => {
 				const saved = localStorage.getItem('theme');
@@ -15,7 +21,7 @@
 				document.documentElement.classList.toggle('dark', dark);
 				document.documentElement.dataset.theme = mode;
 				const themeMeta = document.querySelector('meta[name="theme-color"]');
-				if (themeMeta) themeMeta.setAttribute('content', dark ? '#151319' : '#ffffff');
+				if (themeMeta) themeMeta.setAttribute('content', dark ? '#141219' : '#f8f7fa');
 			})();
 		</script>
 		%sveltekit.head%

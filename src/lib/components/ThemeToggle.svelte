@@ -26,7 +26,7 @@
 		document.documentElement.classList.toggle('dark', isDark);
 		document.documentElement.dataset.theme = nextMode;
 		const themeMeta = document.querySelector('meta[name="theme-color"]');
-		if (themeMeta) themeMeta.setAttribute('content', isDark ? '#151319' : '#ffffff');
+		if (themeMeta) themeMeta.setAttribute('content', isDark ? '#141219' : '#f8f7fa');
 		localStorage.setItem('theme', nextMode);
 	}
 </script>

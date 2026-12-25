@@ -53,9 +53,12 @@ const VENUE_ICON_MATCHES: Array<{ match: string; icon: string }> = [
 	{ match: 'addiction biology', icon: '/assets/img/venues/wiley.png' },
 	{ match: 'journal of clinical monitoring', icon: '/assets/img/venues/springer.png' },
 	{ match: 'aacl', icon: '/assets/img/venues/acl.png' },
+	{ match: 'computational linguistics', icon: '/assets/img/venues/acl.png' },
 	{ match: 'anthology', icon: '/assets/img/venues/acl.png' },
 	{ match: 'brain', icon: '/assets/img/venues/oup.png' },
-	{ match: 'acl', icon: '/assets/img/venues/acl.png' }
+	{ match: 'acl', icon: '/assets/img/venues/acl.png' },
+	{ match: 'universität hamburg', icon: '/assets/img/venues/unihamburg.svg' },
+	{ match: 'rijksuniversiteit groningen', icon: '/assets/img/logos/rug.png' }
 ];
 
 function isRecord(value: unknown): value is UnknownRecord {
@@ -454,14 +457,18 @@ function cvEntry(value: unknown, file: string, index: number): CVEntry {
 		throw new Error(`Expected CV contents[${index}] to be an object in ${file}`);
 	}
 	const entry: CVEntry = {};
-	for (const key of ['title', 'institution', 'year', 'name', 'value']) {
+	for (const key of ['title', 'institution', 'year', 'name', 'value', 'url']) {
 		const item = value[key];
 		if (item !== undefined) {
 			if (typeof item !== 'string' && !(key === 'year' && typeof item === 'number')) {
 				throw new Error(`Expected CV ${key} to be a string in ${file}`);
 			}
-			entry[key as 'title' | 'institution' | 'year' | 'name' | 'value'] = String(item);
+			entry[key as 'title' | 'institution' | 'year' | 'name' | 'value' | 'url'] = String(item);
 		}
+	}
+	const logo = optionalString(value, 'logo', file);
+	if (logo !== undefined) {
+		entry.logo = assetPath(logo, file);
 	}
 	for (const key of ['description', 'items']) {
 		const item = value[key];

@@ -3,19 +3,17 @@
 </script>
 
 {#if tags.length > 0}
-	<div class="flex flex-wrap gap-2">
+	<div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
 		{#each tags as tag (tag)}
 			{#if linked}
 				<a
-					class="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent no-underline hover:bg-accent/20"
+					class="font-mono text-xs text-muted no-underline transition-colors duration-150 hover:text-accent"
 					href={`/blog/tag/${encodeURIComponent(tag)}/`}
 				>
 					#{tag}
 				</a>
 			{:else}
-				<span class="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
-					#{tag}
-				</span>
+				<span class="font-mono text-xs text-muted">#{tag}</span>
 			{/if}
 		{/each}
 	</div>

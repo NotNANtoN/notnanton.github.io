@@ -1,9 +1,16 @@
 <script lang="ts">
+	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import type { PageProps } from './$types';
 	import PublicationItem from '#lib/components/PublicationItem.svelte';
 	import SiteHead from '#lib/components/SiteHead.svelte';
+	import { socials } from '#lib/site';
 
 	let { data }: PageProps = $props();
+
+	const scholarUrl = $derived(
+		socials.find((item) => item.icon === 'scholar')?.url ??
+			'https://scholar.google.com/citations?user=XAgRA8sAAAAJ'
+	);
 </script>
 
 <SiteHead
@@ -12,22 +19,42 @@
 	canonicalPath="/publications/"
 />
 
-<div class="page-container">
-	<header class="mb-12">
-		<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">Research</p>
-		<h1 class="text-4xl font-bold tracking-tight">Publications</h1>
-		<p class="mt-3 max-w-2xl text-lg leading-8 text-muted">
-			Selected research across medical AI, multimodal learning, and adaptive intelligence.
-		</p>
+<div class="wide-container">
+	<header class="border-b border-border pb-8 pt-2 lg:pt-4">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<h1 class="text-4xl font-bold tracking-[-0.04em] text-ink sm:text-5xl">Publications</h1>
+				<p class="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+					Peer-reviewed research and theses across medical AI, multimodal learning, and
+					reinforcement learning.
+				</p>
+			</div>
+			<a
+				class="group inline-flex items-center gap-1 text-sm font-semibold text-ink no-underline transition-colors duration-150 hover:text-accent"
+				href={scholarUrl}
+				target="_blank"
+				rel="noreferrer"
+			>
+				Google Scholar
+				<ArrowUpRight
+					class="size-4 text-accent transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+					aria-hidden="true"
+				/>
+			</a>
+		</div>
 	</header>
 
-	<div class="space-y-12">
+	<div class="divide-y divide-border">
 		{#each data.groups as group (group.year)}
-			<section aria-labelledby={`year-${group.year}`}>
-				<h2 id={`year-${group.year}`} class="mb-5 flex items-center gap-3 text-2xl font-semibold">
-					<span class="h-px flex-1 bg-border"></span>
+			<section
+				class="grid grid-cols-1 gap-5 py-9 md:grid-cols-[7.5rem_minmax(0,1fr)] md:gap-8"
+				aria-labelledby={`year-${group.year}`}
+			>
+				<h2
+					id={`year-${group.year}`}
+					class="font-mono text-base font-semibold tabular-nums text-ink md:pt-5"
+				>
 					{group.year}
-					<span class="h-px flex-1 bg-border"></span>
 				</h2>
 				<div class="space-y-4">
 					{#each group.publications as publication (publication.key)}
@@ -36,7 +63,7 @@
 				</div>
 			</section>
 		{:else}
-			<p class="text-muted">No publications available.</p>
+			<p class="py-10 text-muted">No publications available.</p>
 		{/each}
 	</div>
 </div>

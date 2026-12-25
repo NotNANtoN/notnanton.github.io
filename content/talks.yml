@@ -1,8 +1,25 @@
+- title: "Domain-Specific Versus General-Purpose AI for European HTA Dossier Generation"
+  kind: Poster
+  date: November 2026
+  year: 2026
+  venue: ISPOR Europe 2026 · Vienna · Poster HTA86
+  image: /assets/img/talks/ispor-hta86.jpg
+  icon: /assets/img/venues/ispor.png
+  description: "Human-validated benchmark (HTA-Bench) comparing domain-specific medical writing harnesses, coding CLIs, and frontier LLMs across 8 authority-accepted G-BA AMNOG and CTD dossiers, calibrated against 180 blinded ratings by 17 HTA experts. With P. Čuk, S. Schneller, and F. Woeste (Pharos Labs & SmartStep Consulting)."
+  links:
+    - name: View Poster PDF
+      url: https://pharos-labs.com/pdfs/ISPOR_Poster_AOW_HTA86.pdf
+      icon: pdf
+    - name: Read Blog Post
+      url: https://pharos-labs.com/blog/hta-bench
+      icon: globe
+
 - title: Regulaido at health.tech Global Summit 2026
   kind: Talk
   date: March 2026
   year: 2026
   venue: health.tech Global Summit · Basel · Pharos Labs
+  icon: /assets/img/venues/healthtech.png
   description: Live presentation of Regulaido and our Systematic Literature Review module for PubMed search, screening, and extraction.
   links: []
 
@@ -20,6 +37,7 @@
   date: February 2026
   year: 2026
   venue: BPI Lifecycles · Pharos Labs
+  icon: /assets/img/venues/bpi.svg
   description: Live demo of Regulaido covering source referencing, hallucination mitigation, and security architecture for pharma teams.
   links: []
 
@@ -75,7 +93,7 @@
   date: December 2023
   year: 2023
   venue: "Digital Science Night #5 · Fundbureau, Hamburg"
-  icon: /assets/img/venues/unihamburg.png
+  icon: /assets/img/venues/unihamburg.svg
   description: 'Science Slam on AI-powered music video generation as part of "Generation AI: Ich bin doch nur ein Language Model!", representing AdaLab.'
   links:
     - name: Event Page

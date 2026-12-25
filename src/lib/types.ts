@@ -130,6 +130,8 @@ export type CVEntry = {
 	title?: string;
 	institution?: string;
 	year?: string;
+	logo?: string;
+	url?: string;
 	description?: string[];
 	items?: string[];
 	name?: string;

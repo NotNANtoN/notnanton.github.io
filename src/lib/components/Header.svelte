@@ -12,9 +12,9 @@
 	}
 </script>
 
-<header class="sticky top-0 z-40 border-b border-border/80 bg-page/85 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-border/70 bg-page/88 backdrop-blur-md">
 	<nav class="wide-container flex min-h-16 items-center justify-between gap-5" aria-label="Primary">
-		<a class="shrink-0 text-base font-semibold tracking-tight text-ink no-underline" href="/">
+		<a class="shrink-0 text-[1.05rem] font-bold tracking-[-0.02em] text-ink no-underline" href="/">
 			{site.shortName}
 		</a>
 
@@ -45,7 +45,7 @@
 					<li>
 						<a
 							class={[
-								'block rounded-md px-3 py-2 text-sm font-medium no-underline transition hover:bg-surface',
+								'block rounded-md px-3 py-2 text-sm font-medium no-underline transition-colors duration-150 hover:bg-surface hover:text-ink',
 								isActive(item.href)
 									? 'text-accent md:bg-transparent md:underline md:decoration-2 md:underline-offset-8'
 									: 'text-muted'

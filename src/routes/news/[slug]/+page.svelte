@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CalendarDays from '~icons/lucide/calendar-days';
+	import ArrowLeft from '~icons/lucide/arrow-left';
 	import type { PageProps } from './$types';
 	import SiteHead from '#lib/components/SiteHead.svelte';
 	import { formatDate } from '#lib/components/format';
@@ -13,17 +13,22 @@
 	canonicalPath={data.item.url}
 />
 
-<div class="page-container">
-	<a class="mb-8 inline-flex items-center gap-1 text-sm font-semibold no-underline" href="/news/">
-		← All news
+<div class="page-container pt-2 lg:pt-4">
+	<a
+		class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline transition-colors duration-150 hover:text-accent"
+		href="/news/"
+	>
+		<ArrowLeft class="size-3.5" aria-hidden="true" />All news
 	</a>
-	<header class="mb-10">
-		<time class="inline-flex items-center gap-1.5 text-sm text-muted" datetime={data.item.date}>
-			<CalendarDays width={16} height={16} />{formatDate(data.item.date)}
+	<header class="border-b border-border pb-8">
+		<time class="font-mono text-xs tabular-nums text-muted" datetime={data.item.date}>
+			{formatDate(data.item.date)}
 		</time>
-		<h1 class="mt-3 text-4xl font-bold leading-tight tracking-tight">{data.item.title}</h1>
+		<h1 class="mt-3 text-3xl font-bold leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
+			{data.item.title}
+		</h1>
 	</header>
-	<article class="prose prose-neutral max-w-none dark:prose-invert">
+	<article class="prose prose-neutral mt-8 max-w-none dark:prose-invert">
 		{@html data.item.html}
 	</article>
 </div>

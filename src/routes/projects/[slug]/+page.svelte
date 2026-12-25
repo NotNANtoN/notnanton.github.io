@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ArrowLeft from '~icons/lucide/arrow-left';
 	import ArrowUpRight from '~icons/lucide/arrow-up-right';
 	import type { PageProps } from './$types';
 	import SiteHead from '#lib/components/SiteHead.svelte';
@@ -21,12 +22,11 @@
 </svelte:head>
 
 {#if data.project.redirect}
-	<div class="page-container text-center">
-		<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">Project</p>
-		<h1 class="text-4xl font-bold tracking-tight">{data.project.title}</h1>
+	<div class="page-container py-12 text-center">
+		<h1 class="text-4xl font-bold tracking-[-0.035em] text-ink">{data.project.title}</h1>
 		<p class="mt-4 text-muted">Redirecting…</p>
 		<a
-			class="mt-6 inline-flex items-center gap-1 font-semibold"
+			class="mt-6 inline-flex items-center gap-1 font-semibold text-accent no-underline hover:text-accent-hover"
 			href={data.project.redirect}
 			target={isExternal ? '_blank' : undefined}
 			rel={isExternal ? 'noreferrer' : undefined}
@@ -35,20 +35,30 @@
 		</a>
 	</div>
 {:else}
-	<div class="page-container">
+	<div class="page-container pt-2 lg:pt-4">
 		<a
-			class="mb-8 inline-flex items-center gap-1 text-sm font-semibold no-underline"
+			class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline transition-colors duration-150 hover:text-accent"
 			href="/projects/"
 		>
-			← All projects
+			<ArrowLeft class="size-3.5" aria-hidden="true" />All projects
 		</a>
-		<header class="mb-10">
-			<p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-				{data.project.category}
-			</p>
-			<h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{data.project.title}</h1>
-			<p class="mt-4 text-lg leading-8 text-muted">{data.project.description}</p>
+		<header class="border-b border-border pb-8">
+			<h1 class="text-4xl font-bold tracking-[-0.04em] text-ink sm:text-5xl">
+				{data.project.title}
+			</h1>
+			<p class="mt-4 text-lg leading-relaxed text-muted">{data.project.description}</p>
 		</header>
+		{#if data.project.img}
+			<figure class="my-8 overflow-hidden rounded-2xl border border-border bg-surface">
+				<img
+					class="block aspect-video w-full object-cover"
+					src={data.project.img}
+					alt={data.project.title}
+					fetchpriority="high"
+					decoding="async"
+				/>
+			</figure>
+		{/if}
 		<article class="prose prose-neutral max-w-none dark:prose-invert">
 			{@html data.project.html}
 		</article>
